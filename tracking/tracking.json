@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "offset": 0,
+  "predictions": {},
+  "bets": {},
+  "accounts": {
+    "real": [],
+    "paper": []
+  },
+  "outbox": {},
+  "cache": {},
+  "disabled": {},
+  "calibration": {},
+  "audit": []
+}
