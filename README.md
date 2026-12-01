@@ -55,6 +55,8 @@ Enviar `/start` a tu bot. Ejecutar **Verify configuration** con `providers` y tu
 
 Solo después de verificar la migración de cualquier diario previo, ejecutar **Daily paper report** manualmente. Un estado Telegram distinto de `sent` o `already_sent` hace fallar el workflow y conserva los artefactos para reintentar sin reiniciar el bankroll. El primer run diario remoto necesita el diario anterior si existe fuera de GitHub; el workflow no puede detectar otros equipos ni recuperar por sí solo ese historial.
 
+El reporte publicado del 1 de diciembre documenta un diario anterior con paper obligatorio hasta `2026-12-29T13:03:58.474243-05:00`. Por ello Actions rechaza crear un diario nuevo mientras no se migre el original de Cloud (`/workspace/codex/data/journal/ledger.sqlite3`, junto con los recibos de `data/runtime/`). Ese bloqueo conserva el saldo y el reloj; no se debe sortear borrando artefactos o reportes. La opción `telegram` de **Verify configuration** permite verificar únicamente Telegram mientras se obtiene acceso a Odds API, sin tocar el diario.
+
 ## Automatización local (alternativa, desactivada)
 
 La configuración actual usa `SPORTSVALUE_LOCAL_SCHEDULER=0`: el lanzador no inicia procesos. Solo si se abandona GitHub como anfitrión, establecer `SPORTSVALUE_LOCAL_SCHEDULER=1` y revisar la migración del diario antes de iniciar.

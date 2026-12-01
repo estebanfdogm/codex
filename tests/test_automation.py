@@ -40,6 +40,14 @@ def test_lost_state_never_resets_bankroll(action,monkeypatch):
     with pytest.raises(RuntimeError,match='state is missing'):state.restore()
 
 
+def test_documented_external_journal_blocks_new_paper_clock(action,monkeypatch):
+    reports=action/'reports/daily';reports.mkdir(parents=True)
+    (reports/'2026-12-01.md').write_text('Paper obligatorio hasta: 2026-12-29T13:03:58.474243-05:00.')
+    monkeypatch.setattr(state,'get',lambda url:json.dumps({'artifacts':[]}).encode())
+    with pytest.raises(RuntimeError,match='Migrate the original journal'):state.restore()
+    assert not (action/'data/automation-state.json').exists()
+
+
 def artifact_get(raw,expired=False):
     artifact={'id':1,'created_at':'2026-12-01T13:00:00Z','expired':expired,'workflow_run':{'id':19}}
     return lambda url: json.dumps({'artifacts':[artifact]}).encode() if '/artifacts?' in url else raw

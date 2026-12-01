@@ -40,8 +40,8 @@ def main():
         raise RuntimeError('Run provider verification exclusively in GitHub Actions.')
     token = os.environ.get('TELEGRAM_BOT_TOKEN')
     key = os.environ.get('ODDS_API_KEY')
-    if not token or not key:
-        raise RuntimeError('Configure TELEGRAM_BOT_TOKEN and ODDS_API_KEY in repository secrets.')
+    if not token:
+        raise RuntimeError('Configure TELEGRAM_BOT_TOKEN in repository secrets.')
     base = f'https://api.telegram.org/bot{token}/'
     bot = request(base + 'getMe')
     if bot.get('ok') is not True or bot['result'].get('is_bot') is not True:
@@ -58,10 +58,15 @@ def main():
     chat = request(base + 'getChat', {'chat_id': chat_id})
     if chat.get('ok') is not True or chat['result'].get('type') != 'private' or str(chat['result']['id']) != chat_id:
         raise RuntimeError('Private chat identity could not be verified.')
-    sports = request('https://api.the-odds-api.com/v4/sports/?' + urlencode({'apiKey': key}))
-    if not isinstance(sports, list):
-        raise RuntimeError('Odds API credential not verified.')
-    print('Odds API authentication verified; no sport enabled.')
+    if os.environ.get('VERIFY_ODDS', '1') == '1':
+        if not key:
+            raise RuntimeError('Configure ODDS_API_KEY in repository secrets.')
+        sports = request('https://api.the-odds-api.com/v4/sports/?' + urlencode({'apiKey': key}))
+        if not isinstance(sports, list):
+            raise RuntimeError('Odds API credential not verified.')
+        print('Odds API authentication verified; no sport enabled.')
+    else:
+        print('Telegram-only verification: Odds API not checked.')
     text = ('Verificación de Sportsvalue. Tu chat_id es ' + chat_id +
             '. Guárdalo directamente en GitHub como TELEGRAM_CHAT_ID; no es tu teléfono. '
             'Este mensaje solo verifica configuración; el diario paper no se ha modificado.')

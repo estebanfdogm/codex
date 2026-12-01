@@ -40,6 +40,11 @@ def restore():
     # Never restore current-run output if a previous attempt partially failed.
     previous=artifacts # A same-run retry must recover its latest state, not roll back to yesterday.
     if not previous:
+        # A published initialized report proves a journal existed outside Actions.
+        # Never silently replace that journal or restart its 28-day paper clock.
+        for report in Path('reports/daily').glob('*.md'):
+            if 'Paper obligatorio hasta: 20' in report.read_text(encoding='utf-8'):
+                raise RuntimeError('An existing paper journal is documented in reports. Migrate the original journal backup before running in Actions; refusing bankroll or paper clock reset.')
         # Actions run history, not missing artifacts alone, decides whether bootstrap is safe.
         runs=json.loads(get(f'{base}/workflows/daily.yml/runs?per_page=100'))['workflow_runs']
         if not any(str(r['id'])==run_id for r in runs):

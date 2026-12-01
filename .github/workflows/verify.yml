@@ -5,7 +5,7 @@ on:
       check:
         description: Tests only, or verify providers after configuring secrets
         type: choice
-        options: [tests, providers]
+        options: [tests, telegram, providers]
         default: tests
       telegram_username:
         description: Your own Telegram username (without @); required for providers
@@ -26,10 +26,11 @@ jobs:
       - run: python -m pip install -e '.[test]'
       - run: python -m pytest -q
       - name: Verify providers and private recipient
-        if: inputs.check == 'providers'
+        if: inputs.check != 'tests'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           EXPECTED_TELEGRAM_USERNAME: ${{ inputs.telegram_username }}
+          VERIFY_ODDS: ${{ inputs.check == 'providers' && '1' || '0' }}
         run: python scripts/verify_providers.py
