@@ -8,7 +8,7 @@ Investigación de apuestas deportivas, informes diarios y simulación paper en P
 - Fase 1: backtest exploratorio de Premier y LaLiga, 2.280 partidos históricos. No demuestra rentabilidad consistente; **ningún deporte está habilitado**. Otras ligas, NBA, MLB, tenis y UFC siguen sin datasets ni backtests suficientes.
 - Fase 2: cuotas mínimas, Kelly 1/4, topes 2 % por ticket, 5 % diario, 10 % semanal, cinco tickets por día, diario transaccional y exportación CSV. Combinadas exploratorias de dos eventos, bloqueadas para recomendaciones y registros hasta validación conjunta.
 - Fase 3: reporte Markdown en español, fechas y horas de Colombia, instrucciones orientativas para localizar el mercado, cuota mínima, stake, probabilidad, edge, confianza, exposición y saldo. Documento adjunto por Telegram cuando estén configuradas las credenciales.
-- Fase 4: programador local a las 08:00 America/Bogota y alternativa GitHub Actions a las 13:00 UTC. El local solo trabaja mientras la máquina está encendida. El workflow remoto no queda activo por crear un archivo local: debe publicarse en la rama por defecto del repositorio y tener sus variables configuradas.
+- Fase 4: programador local a las 08:00 America/Bogota y alternativa GitHub Actions a las 13:00 UTC. El local solo trabaja mientras la máquina está encendida. El workflow está publicado en la rama por defecto; faltan credenciales y verificar una primera ejecución. La configuración actual usa solo GitHub, con el programador local detenido.
 
 El sistema actualmente genera **«Hoy no apostar»**, porque faltan credenciales y verificación de lesiones/liquidez y no hay deportes validados. No se sustituyen esos requisitos con datos ficticios.
 
@@ -45,7 +45,9 @@ TELEGRAM_CHAT_ID=
 
 El reporte queda en `reports/daily/YYYY-MM-DD.md` incluso si faltan datos o falla Telegram. Una entrega confirmada se registra y no se repite ese día. Si falla, el comando termina con código 2 y permite reintentar; un fallo de red después de que Telegram reciba el documento puede hacer incierto el resultado, por lo que no se garantiza entrega exactamente una vez. Nunca se imprimen URLs con claves ni errores crudos de esos proveedores.
 
-## Automatización local
+## Automatización local (alternativa, desactivada)
+
+La configuración actual usa `SPORTSVALUE_LOCAL_SCHEDULER=0`: el lanzador no inicia procesos. Solo si se abandona GitHub como anfitrión, establecer `SPORTSVALUE_LOCAL_SCHEDULER=1` y revisar la migración del diario antes de iniciar.
 
 ```bash
 .venv/bin/python scripts/start_scheduler.py
@@ -61,7 +63,7 @@ El archivo `.github/workflows/daily.yml` contiene schedule `0 13 * * *` y ejecuc
 
 Para activarlo fuera de Cloud:
 
-1. Publicar el código y el workflow en la rama por defecto del repositorio. **Esta entrega no ha hecho push ni activado Actions remotamente.**
+1. Publicar el código y el workflow en la rama por defecto del repositorio. El workflow está publicado en `Proyectos-de-estudios`, rama por defecto. La configuración de secretos y la primera ejecución manual siguen pendientes.
 2. En Settings → Secrets and variables → Actions, la variable opcional `BANKROLL_INITIAL_COP` permite cambiar los 100.000 COP ficticios predeterminados; crear los secretos `ODDS_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 3. Elegir un solo anfitrión de producción; detener el scheduler local si se adopta Actions. Si ya hay historial, transferir y verificar el diario antes de cambiar de anfitrión. El primer run remoto crea un diario nuevo; no debe usarse así si se necesita conservar el local.
 4. Ejecutar el workflow manualmente y revisar los artefactos antes de confiar en la siguiente ejecución programada.

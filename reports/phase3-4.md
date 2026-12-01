@@ -17,3 +17,7 @@ El reporte local está en `reports/daily/2026-12-01.md`. Las pruebas sintéticas
 ## Activación pendiente
 
 Introducir las credenciales de forma segura en los ajustes del entorno; revisar y guardar el borrador y publicar el entorno para conservar su configuración. Reintentar `daily --deliver` después de que los valores estén disponibles. Para operar fuera de Cloud, publicar el workflow en la rama por defecto, configurar variables/secretos en GitHub y comprobar un run manual. Elegir un solo anfitrión y preservar el diario al migrar.
+
+## Migración a solo GitHub (1 de diciembre de 2026)
+
+Código y workflow publicados en la rama por defecto `Proyectos-de-estudios`. Programador local detenido y desactivado mediante `SPORTSVALUE_LOCAL_SCHEDULER=0`. No hay apuestas registradas que transferir. La primera ejecución remota iniciará su propio período paper de 28 días con 100.000 COP ficticios; los runs posteriores conservan ese reloj. Faltan secretos de Telegram/cuotas y verificar un run remoto. La integración usada desde Cloud no tiene permisos para administrar secretos/variables de Actions (HTTP 403). El teléfono proporcionado por el usuario no se usa como chat_id ni se almacena en el código.

@@ -7,6 +7,10 @@ import sys
 import time
 
 root=Path(__file__).resolve().parents[1]
+from dotenv import load_dotenv
+load_dotenv(root/'.env',override=False)
+if os.environ.get('SPORTSVALUE_LOCAL_SCHEDULER','1')=='0':
+    print('Local scheduler disabled: GitHub-only mode');sys.exit(0)
 runtime=root/'data/runtime'; runtime.mkdir(parents=True,exist_ok=True)
 with (runtime/'launcher.lock').open('a') as launcher:
     fcntl.flock(launcher,fcntl.LOCK_EX)
