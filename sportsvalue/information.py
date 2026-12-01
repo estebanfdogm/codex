@@ -74,7 +74,7 @@ def build_information(root, at, study_section=None):
                 lines.append('- Agenda/cuotas no verificadas: proveedor no disponible o respuesta incompleta.')
             lines.append('')
     if not os.environ.get('ODDS_API_KEY'):
-        lines += ['## Cuotas y agenda', '', 'ODDS_API_KEY pendiente: no se consultaron cuotas ni agenda autenticada. No se estiman probabilidades ni se simulan precios.', '']
+        lines += ['## Cuotas y agenda', '', 'ODDS_API_KEY pendiente: no se consultó la API de cuotas en vivo. La agenda y las cuotas de referencia del seguimiento experimental, si aparecen, proceden del CSV público; sus probabilidades las calcula el modelo sin validar. No se simulan precios disponibles ni se verifican ofertas de Betplay.', '']
     lines += ['## Diario y límites', '',
               '- Bankroll inicial elegido: 100.000 COP ficticios; no es una confirmación del saldo actual.',
               '- El diario original de Cloud sigue pendiente de migración. Este modo no lo abre, inicializa, liquida ni modifica.',

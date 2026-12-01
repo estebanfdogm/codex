@@ -47,3 +47,5 @@ def test_study_registration_idempotent_and_original_journal_untouched(tmp_path, 
     assert journal.read_bytes() == b'ORIGINAL'
     rendered = ps.render_study(study, T)
     assert 'Selección paper: A' in rendered and 'sin stake' in rendered
+    study[0]['reference'] = {'book':'B365', 'odds':1.1}
+    assert 'descartar como apuesta' in ps.render_study(study, T)

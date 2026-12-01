@@ -39,6 +39,15 @@ def test_failed_sources_still_report_without_initializing_journal(tmp_path, monk
     assert not (tmp_path/'data/journal').exists()
 
 
+def test_manual_preview_keeps_daily_receipt(tmp_path, monkeypatch):
+    monkeypatch.setattr(info, 'build_information', lambda *args: 'Experimental paper preview')
+    monkeypatch.setattr(info, 'send_telegram', lambda report: 99)
+    result = info.run_information(tmp_path, T, {'2026-12-02':7}, preview=True)
+    assert result['delivery'] == 'sent_preview'
+    assert json.loads((tmp_path/'data/information-receipts.json').read_text()) == {'2026-12-02':7}
+    assert not (tmp_path/'data/journal').exists()
+
+
 def test_information_receipts_survive_between_runners():
     archive = io.BytesIO()
     with zipfile.ZipFile(archive, 'w') as z:

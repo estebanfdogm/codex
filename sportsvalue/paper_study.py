@@ -160,6 +160,12 @@ def render_study(study, at, issues=()):
             lines.append('- Cuota de referencia: no disponible.')
         if p['minimum_odds']:
             lines.append(f'- Umbral matemático para edge >5% según el modelo: {p["minimum_odds"]:.2f}. No prueba que exista valor real ni una oferta disponible.')
+        if p['reference'] and (p['minimum_odds'] is None or p['reference']['odds'] < p['minimum_odds']):
+            lines.append('- **Cuota publicada insuficiente para el umbral del modelo: descartar como apuesta. Se conserva solo para comparar el pronóstico.**')
+        elif p['reference'] and not 1.5 <= p['reference']['odds'] <= 3.5:
+            lines.append('- **Cuota publicada fuera del rango 1,50–3,50: descartar como apuesta. Solo seguimiento.**')
+        else:
+            lines.append('- Elegibilidad para apostar: bloqueada por validación, lesiones y liquidez pendientes, aunque el precio supere el umbral matemático.')
         lines += ['- Registro: 1 pronóstico para comparar acierto/fallo; sin stake ni modificación de los 100.000 COP ficticios.',
                   f'- Registrado antes del partido: {text(p["generated_at"])}.', '']
     if not upcoming:
