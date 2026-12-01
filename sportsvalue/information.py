@@ -31,15 +31,17 @@ def restore_receipts(fetch, repo, run_id, attempt='1'):
     return receipts
 
 
-def build_information(root, at):
+def build_information(root, at, study_section=None):
     root = Path(root); at = aware(at)
     cache = root / 'data/information-cache'
     lines = [f'# Información diaria para pruebas — {at:%Y-%m-%d}', '',
              f'Generado: {at:%H:%M} — America/Bogota. **PAPER: dinero ficticio.**', '',
-             '## Hoy no apostar', '',
+             '## Estado de validación', '',
              'Ningún deporte ni combinada está validado para recomendar apuestas. '
-             'Este informe permite probar la recepción diaria y revisar datos; no propone tickets ni stakes.', '',
+             'Los pronósticos de seguimiento, cuando aparecen, son investigación prospectiva separada del bankroll.', '',
              '## Datos recientes', '']
+    if study_section:
+        lines[4:4] = [study_section, '']
     year = at.year if at.month >= 7 else at.year - 1
     season = f'{year % 100:02d}{(year + 1) % 100:02d}'
     for sport, code, label in [('soccer_epl', 'E0', 'Premier League'), ('soccer_spain_la_liga', 'SP1', 'LaLiga')]:
@@ -83,17 +85,19 @@ def build_information(root, at):
     return '\n'.join(lines)
 
 
-def run_information(root='.', at=None, receipts=None):
+def run_information(root='.', at=None, receipts=None, study_section=None, preview=False):
     root = Path(root); at = aware(at or now()); day = at.date().isoformat()
     receipts = dict(receipts or {})
-    output = root / 'reports/information'; output.mkdir(parents=True, exist_ok=True)
-    report = build_information(root, at)
+    output = root / ('reports/preview' if preview else 'reports/information'); output.mkdir(parents=True, exist_ok=True)
+    report = build_information(root, at, study_section)
     path = output / f'{day}.md'; path.write_text(report, encoding='utf-8')
-    if day in receipts:
+    if day in receipts and not preview:
         delivery = 'already_sent'
     else:
-        receipts[day] = send_telegram(report)
-        delivery = 'sent'
+        message_id = send_telegram(report)
+        if not preview:
+            receipts[day] = message_id
+        delivery = 'sent_preview' if preview else 'sent'
     state = root / 'data/information-receipts.json'; state.parent.mkdir(parents=True, exist_ok=True)
     state.write_text(json.dumps(dict(sorted(receipts.items())[-100:]), indent=2), encoding='utf-8')
     return {'date': day, 'report': str(path), 'delivery': delivery, 'mode': 'information', 'journal_modified': False}

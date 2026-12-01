@@ -7,7 +7,7 @@ on:
       mode:
         description: Information trial (no journal changes), or journal mode after migration
         type: choice
-        options: [information, journal]
+        options: [information, preview, journal]
         default: information
 
 permissions:
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   information:
-    if: github.event_name == 'schedule' || inputs.mode == 'information'
+    if: github.event_name == 'schedule' || inputs.mode == 'information' || inputs.mode == 'preview'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -38,7 +38,22 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python scripts/daily_information.py
+          PREVIEW_REPORT: ${{ inputs.mode == 'preview' && '1' || '0' }}
+        run: |
+          if [ "$PREVIEW_REPORT" = "1" ]; then
+            python scripts/daily_information.py --preview
+          else
+            python scripts/daily_information.py
+          fi
+      - name: Save prospective paper predictions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sportsvalue-paper-study
+          overwrite: true
+          path: data/paper-study.json
+          if-no-files-found: warn
+          retention-days: 90
       - name: Save information delivery receipts
         if: always()
         uses: actions/upload-artifact@v4
@@ -53,7 +68,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: daily-reports
-          path: reports/information/
+          path: |
+            reports/information/
+            reports/preview/
           if-no-files-found: warn
           retention-days: 90
   report:

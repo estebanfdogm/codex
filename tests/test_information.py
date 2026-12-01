@@ -22,7 +22,7 @@ def test_fresh_information_preserves_journal_and_deduplicates(tmp_path, monkeypa
     first = info.run_information(tmp_path, T)
     assert first['delivery'] == 'sent' and first['journal_modified'] is False
     assert 'A 2–1 B' in sent[0] and 'Future' not in sent[0]
-    assert '2026-12-02' in sent[0] and 'Hoy no apostar' in sent[0] and 'ODDS_API_KEY pendiente' in sent[0]
+    assert '2026-12-02' in sent[0] and 'Estado de validación' in sent[0] and 'ODDS_API_KEY pendiente' in sent[0]
     receipts = json.loads((tmp_path / 'data/information-receipts.json').read_text())
     assert info.run_information(tmp_path, T, receipts)['delivery'] == 'already_sent'
     assert len(sent) == 1 and journal.read_bytes() == b'ORIGINAL_JOURNAL'

@@ -2,6 +2,10 @@
 
 ## Reportes de prueba diarios activos
 
+El reporte incorpora hasta tres **pronósticos experimentales de seguimiento** nuevos por día, usando partidos próximos publicados e histórico anterior al día de decisión. Muestra selección 1X2, horario de Colombia, probabilidad sin calibración reciente y cuota de referencia del CSV cuando existe. Se elige por mayor probabilidad del modelo, no por rentabilidad demostrada. Las cuotas se publican por tandas y no son precios en vivo ni de Betplay. Un umbral matemático de cuota no demuestra valor real. No se habilitan recomendaciones validadas, stakes ni combinadas.
+
+Los pronósticos se guardan antes del partido en `sportsvalue-paper-study`, separado del diario y de su bankroll, y se comparan con resultados verificados de días anteriores. Se cuentan aciertos/fallos; no se inventa ROI ni CLV sin cuotas ejecutables. Si falta agenda, histórico suficiente o resultados, el reporte muestra la limitación. El modo manual `preview` envía una prueba adicional aunque el informe diario de hoy ya haya sido entregado; mantiene el recibo de la entrega diaria.
+
 Desde el 2 de diciembre de 2026, `daily.yml` ejecuta por defecto el modo **information** a las 08:00 America/Bogota (`0 13 * * *`). Genera un Markdown nuevo en `reports/information/YYYY-MM-DD.md` y lo entrega como documento a Telegram. Incluye los últimos resultados disponibles de Premier/LaLiga, disponibilidad de datos y «Hoy no apostar» mientras no haya validación suficiente. Sin `ODDS_API_KEY` no ofrece cuotas, agenda autenticada, probabilidades ni selecciones. Si una fuente falla, se explica en el informe.
 
 Este modo no abre ni crea el diario de apuestas: conserva el historial, saldo y reloj paper original de Cloud mientras sigue pendiente su migración. Los recibos de entrega se guardan aparte en el artefacto `sportsvalue-information-receipts`; una entrega confirmada no se repite ese día en el siguiente runner. Ante pérdida de recibos o entrega de resultado incierto se requiere revisión; no se garantiza exactamente una entrega frente a cortes de red. El reporte se publica también en el resumen del run y en `daily-reports`.
