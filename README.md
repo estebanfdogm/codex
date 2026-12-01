@@ -15,10 +15,10 @@ Investigación de apuestas deportivas, informes diarios y simulación paper en P
 - Bankroll elegido: **100.000 COP ficticios**. Paper por defecto, con al menos 28 días de bloqueo para registros reales. No cambia automáticamente a dinero real.
 - Fase 1: backtest exploratorio de Premier y LaLiga, 2.280 partidos históricos. No demuestra rentabilidad consistente; **ningún deporte está habilitado**. Otras ligas, NBA, MLB, tenis y UFC siguen sin datasets ni backtests suficientes.
 - Fase 2: cuotas mínimas, Kelly 1/4, topes 2 % por ticket, 5 % diario, 10 % semanal, cinco tickets por día, diario transaccional y exportación CSV. Combinadas exploratorias de dos eventos, bloqueadas para recomendaciones y registros hasta validación conjunta.
-- Fase 3: reporte Markdown en español, fechas y horas de Colombia, instrucciones orientativas para localizar el mercado, cuota mínima, stake, probabilidad, edge, confianza, exposición y saldo. Documento adjunto por Telegram cuando estén configuradas las credenciales.
-- Fase 4: programador local a las 08:00 America/Bogota y alternativa GitHub Actions a las 13:00 UTC. El local solo trabaja mientras la máquina está encendida. El workflow está publicado en la rama por defecto; faltan credenciales y verificar una primera ejecución. La configuración actual usa solo GitHub, con el programador local detenido.
+- Fase 3: reporte Markdown en español y entrega de documentos por Telegram verificados. El informe diario informativo incluye resultados recientes y estado de las fuentes. El reporte completo con cuotas, probabilidades, stakes y diario requiere completar sus datos y la migración del estado original.
+- Fase 4: GitHub Actions activo a las 13:00 UTC, 08:00 America/Bogota, en modo `information`. Dos ejecuciones manuales exitosas verificaron generación, entrega y restauración de recibos sin repetir el envío. **67 tests aprobados**. El programador local permanece desactivado.
 
-El sistema actualmente genera **«Hoy no apostar»**, porque faltan credenciales y verificación de lesiones/liquidez y no hay deportes validados. No se sustituyen esos requisitos con datos ficticios.
+El sistema actualmente genera **«Hoy no apostar»**: Telegram ya está configurado, pero faltan ODDS_API_KEY, verificación de lesiones/liquidez y deportes validados. No se sustituyen esos requisitos con datos ficticios. [Estado verificado y enlaces a los runs](reports/actions-setup.md).
 
 ## Instalar y verificar
 
@@ -61,7 +61,7 @@ Crear el bot con el usuario oficial [@BotFather](https://t.me/BotFather), enviar
 
 Enviar `/start` a tu bot. Ejecutar **Verify configuration** con `providers` y tu propio usuario de Telegram (sin @) en `telegram_username`. Se comprueba `getMe`, un `/start` del usuario exacto, un único chat privado, `getChat` y la autenticación de Odds API. Si hay varios destinatarios, se detiene sin elegir ni enviar. El ID se enmascara en logs y se envía únicamente al chat verificado: copiarlo desde ese mensaje directamente al secreto `TELEGRAM_CHAT_ID`. Un teléfono no es un chat ID. Volver a ejecutar `providers` confirma que el secreto coincide.
 
-Solo después de verificar la migración de cualquier diario previo, ejecutar **Daily paper report** manualmente. Un estado Telegram distinto de `sent` o `already_sent` hace fallar el workflow y conserva los artefactos para reintentar sin reiniciar el bankroll. El primer run diario remoto necesita el diario anterior si existe fuera de GitHub; el workflow no puede detectar otros equipos ni recuperar por sí solo ese historial.
+**Daily paper report** está activo en modo `information` y puede ejecutarse manualmente en ese modo para probar la información diaria sin tocar el diario. Elegir `journal` únicamente después de verificar la migración del diario previo. En ese modo, un estado Telegram distinto de `sent` o `already_sent` hace fallar el workflow y conserva los artefactos para reintentar sin reiniciar el bankroll. El workflow no puede recuperar por sí solo el diario de otros equipos.
 
 El reporte publicado del 1 de diciembre documenta un diario anterior con paper obligatorio hasta `2026-12-29T13:03:58.474243-05:00`. Por ello Actions rechaza crear un diario nuevo mientras no se migre el original de Cloud (`/workspace/codex/data/journal/ledger.sqlite3`, junto con los recibos de `data/runtime/`). Ese bloqueo conserva el saldo y el reloj; no se debe sortear borrando artefactos o reportes. La opción `telegram` de **Verify configuration** permite verificar únicamente Telegram mientras se obtiene acceso a Odds API, sin tocar el diario. Cuando `TELEGRAM_CHAT_ID` ya coincide, también envía como documento una copia identificada del reporte publicado de hoy, si existe; esto prueba el transporte, sin sustituir una nueva ejecución diaria.
 
@@ -81,14 +81,11 @@ El lanzador evita instancias duplicadas. Registros: `data/runtime/scheduler.log`
 
 El archivo `.github/workflows/daily.yml` contiene schedule `0 13 * * *` y ejecución manual `workflow_dispatch`. GitHub puede retrasar ejecuciones programadas y desactivar schedules por inactividad; el horario es el solicitado, no un SLA.
 
-Para activarlo fuera de Cloud:
+Configuración publicada en la rama por defecto `Proyectos-de-estudios`: `BANKROLL_INITIAL_COP=100000`, `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` guardados en los ajustes de GitHub. El destinatario privado y la entrega del documento se verificaron en Telegram. No se requiere mantener encendido el computador ni Cloud.
 
-1. Publicar el código y el workflow en la rama por defecto del repositorio. El workflow está publicado en `Proyectos-de-estudios`, rama por defecto. La configuración de secretos y la primera ejecución manual siguen pendientes.
-2. En Settings → Secrets and variables → Actions, la variable opcional `BANKROLL_INITIAL_COP` permite cambiar los 100.000 COP ficticios predeterminados; crear los secretos `ODDS_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
-3. Elegir un solo anfitrión de producción; detener el scheduler local si se adopta Actions. Si ya hay historial, transferir y verificar el diario antes de cambiar de anfitrión. El primer run remoto crea un diario nuevo; no debe usarse así si se necesita conservar el local.
-4. Ejecutar el workflow manualmente y revisar los artefactos antes de confiar en la siguiente ejecución programada.
+Cada ejecución programada prueba el código, genera el informe `information`, entrega el documento si no existe recibo de hoy y sube `sportsvalue-information-receipts` y `daily-reports`. Se comprobaron dos runners reales: el primero envió el documento y el segundo restauró el recibo y marcó `already_sent`. Ambos terminaron correctamente con 67 tests aprobados. [Reporte generado](https://github.com/estebanfdogm/codex/actions/runs/46752545246#summary-143019298527) · [Comprobación de persistencia](https://github.com/estebanfdogm/codex/actions/runs/46752731089).
 
-El workflow prueba el código, restaura el último estado, genera el reporte y sube artefactos `sportsvalue-state` y `daily-reports`. No realiza commits automáticos ni escribe en Betplay. Los estados conservan el reloj paper y el bankroll. Si hay runs anteriores pero se perdió, expiró o corrompió el estado, **falla en lugar de reiniciar saldo**. La retención es de hasta 90 días, según políticas del repositorio: mantener un respaldo adicional del diario. Los tests validan la restauración local y sus errores; no se ha ejecutado un runner GitHub real desde este chat.
+El modo manual `journal` conserva su restauración de `sportsvalue-state`, saldo y reloj. Sigue pendiente migrar el diario original de Cloud y configurar ODDS_API_KEY para completar ese modo. Si falta o se corrompe el diario, falla en lugar de reiniciar saldo. No realiza commits automáticos ni escribe en Betplay. La retención de artefactos es de hasta 90 días según las políticas del repositorio; conservar respaldos del estado original.
 
 ## Registro y bankroll
 
