@@ -19,6 +19,9 @@ def next_run(at,completed_today):
 
 
 def serve(root='.',deliver=False):
+    import os
+    if os.environ.get('SPORTSVALUE_LOCAL_SCHEDULER','0')!='1':
+        raise ValueError('Local scheduler disabled: GitHub-only mode')
     root=Path(root).resolve(); runtime=root/'data/runtime'; runtime.mkdir(parents=True,exist_ok=True)
     with (runtime/'scheduler.lock').open('a') as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      SPORTSVALUE_LOCAL_SCHEDULER: '0'
       BANKROLL_INITIAL_COP: ${{ vars.BANKROLL_INITIAL_COP || '100000' }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -36,6 +37,16 @@ jobs:
         run: python scripts/action_state.py restore
       - name: Build and deliver daily paper report
         run: python -m sportsvalue daily --deliver
+      - name: Require confirmed Telegram delivery
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from sportsvalue.ledger import now
+          result = json.loads(Path(f'data/runtime/run-{now().date().isoformat()}.json').read_text())
+          if result['delivery'] not in {'sent', 'already_sent'}:
+              raise SystemExit('Report retained, but Telegram delivery is not confirmed. Configure secrets and retry this run; never reset the journal.')
+          PY
       - name: Save journal and run receipts
         if: always() && steps.restore.outcome == 'success'
         uses: actions/upload-artifact@v4

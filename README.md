@@ -45,6 +45,16 @@ TELEGRAM_CHAT_ID=
 
 El reporte queda en `reports/daily/YYYY-MM-DD.md` incluso si faltan datos o falla Telegram. Una entrega confirmada se registra y no se repite ese día. Si falla, el comando termina con código 2 y permite reintentar; un fallo de red después de que Telegram reciba el documento puede hacer incierto el resultado, por lo que no se garantiza entrega exactamente una vez. Nunca se imprimen URLs con claves ni errores crudos de esos proveedores.
 
+### Configurar exclusivamente desde GitHub Actions
+
+No se necesita ejecutar Python ni un programador en tu equipo. En Actions → **Verify configuration** → Run workflow, usar primero `tests`. Este workflow no inicializa el diario de producción.
+
+Crear el bot con el usuario oficial [@BotFather](https://t.me/BotFather), enviar `/newbot` y seguir sus indicaciones. Guardar el token directamente en Settings → Secrets and variables → Actions como `TELEGRAM_BOT_TOKEN`; nunca en chats, commits ni URLs del navegador. Guardar también `ODDS_API_KEY`.
+
+Enviar `/start` a tu bot. Ejecutar **Verify configuration** con `providers` y tu propio usuario de Telegram (sin @) en `telegram_username`. Se comprueba `getMe`, un `/start` del usuario exacto, un único chat privado, `getChat` y la autenticación de Odds API. Si hay varios destinatarios, se detiene sin elegir ni enviar. El ID se enmascara en logs y se envía únicamente al chat verificado: copiarlo desde ese mensaje directamente al secreto `TELEGRAM_CHAT_ID`. Un teléfono no es un chat ID. Volver a ejecutar `providers` confirma que el secreto coincide.
+
+Solo después de verificar la migración de cualquier diario previo, ejecutar **Daily paper report** manualmente. Un estado Telegram distinto de `sent` o `already_sent` hace fallar el workflow y conserva los artefactos para reintentar sin reiniciar el bankroll. El primer run diario remoto necesita el diario anterior si existe fuera de GitHub; el workflow no puede detectar otros equipos ni recuperar por sí solo ese historial.
+
 ## Automatización local (alternativa, desactivada)
 
 La configuración actual usa `SPORTSVALUE_LOCAL_SCHEDULER=0`: el lanzador no inicia procesos. Solo si se abandona GitHub como anfitrión, establecer `SPORTSVALUE_LOCAL_SCHEDULER=1` y revisar la migración del diario antes de iniciar.
