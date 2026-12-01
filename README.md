@@ -1,5 +1,13 @@
 # Sportsvalue
 
+## Reportes de prueba diarios activos
+
+Desde el 2 de diciembre de 2026, `daily.yml` ejecuta por defecto el modo **information** a las 08:00 America/Bogota (`0 13 * * *`). Genera un Markdown nuevo en `reports/information/YYYY-MM-DD.md` y lo entrega como documento a Telegram. Incluye los últimos resultados disponibles de Premier/LaLiga, disponibilidad de datos y «Hoy no apostar» mientras no haya validación suficiente. Sin `ODDS_API_KEY` no ofrece cuotas, agenda autenticada, probabilidades ni selecciones. Si una fuente falla, se explica en el informe.
+
+Este modo no abre ni crea el diario de apuestas: conserva el historial, saldo y reloj paper original de Cloud mientras sigue pendiente su migración. Los recibos de entrega se guardan aparte en el artefacto `sportsvalue-information-receipts`; una entrega confirmada no se repite ese día en el siguiente runner. Ante pérdida de recibos o entrega de resultado incierto se requiere revisión; no se garantiza exactamente una entrega frente a cortes de red. El reporte se publica también en el resumen del run y en `daily-reports`.
+
+El modo **journal** sigue disponible solo por ejecución manual tras migrar el diario original. Su bloqueo ante estado ausente se conserva. El programador local sigue desactivado, no se colocan apuestas y no hay transición automática a dinero real. GitHub puede retrasar ejecuciones programadas.
+
 Investigación de apuestas deportivas, informes diarios y simulación paper en Python. No accede a Betplay, no hace scraping y no coloca apuestas. **Ninguna apuesta está garantizada.**
 
 ## Estado real de esta entrega

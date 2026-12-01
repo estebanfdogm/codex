@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '0 13 * * *' # 08:00 America/Bogota (UTC-5, no DST)
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Information trial (no journal changes), or journal mode after migration
+        type: choice
+        options: [information, journal]
+        default: information
 
 permissions:
   contents: read
@@ -13,7 +19,45 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  information:
+    if: github.event_name == 'schedule' || inputs.mode == 'information'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SPORTSVALUE_LOCAL_SCHEDULER: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - run: python -m pytest -q
+      - name: Generate and deliver fresh information report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/daily_information.py
+      - name: Save information delivery receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sportsvalue-information-receipts
+          overwrite: true
+          path: data/information-receipts.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Upload fresh information reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-reports
+          path: reports/information/
+          if-no-files-found: warn
+          retention-days: 90
   report:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'journal'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
