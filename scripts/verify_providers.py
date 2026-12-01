@@ -81,6 +81,18 @@ def main():
         raise RuntimeError('Verification message delivery not confirmed.')
     print('Private recipient and Telegram delivery verified. Chat ID sent only to that chat.')
     print('TELEGRAM_CHAT_ID ' + ('matches.' if configured else 'must now be saved from the Telegram message into GitHub secrets.'))
+    if configured:
+        from pathlib import Path
+        from sportsvalue.notify import send_telegram
+        from sportsvalue.ledger import now
+        report = Path(f'reports/daily/{now().date().isoformat()}.md')
+        if report.is_file():
+            document = ('> Copia del reporte publicado para verificar el envío de documentos. '
+                        'No es una nueva ejecución diaria ni modifica el diario.\n\n' + report.read_text(encoding='utf-8'))
+            send_telegram(document)
+            print('Published Markdown snapshot delivered as a Telegram document; production journal untouched.')
+        else:
+            print('No published report for today; document transport not tested.')
 
 
 if __name__ == '__main__':
