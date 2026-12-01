@@ -1,0 +1,60 @@
+name: Daily paper report
+on:
+  schedule:
+    - cron: '0 13 * * *' # 08:00 America/Bogota (UTC-5, no DST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: sportsvalue-daily-state
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BANKROLL_INITIAL_COP: ${{ vars.BANKROLL_INITIAL_COP || '100000' }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[test]'
+      - run: python -m pytest -q
+      # Required state is restored from a validated artifact, never reset silently.
+      - name: Restore persistent state
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/action_state.py restore
+      - name: Build and deliver daily paper report
+        run: python -m sportsvalue daily --deliver
+      - name: Save journal and run receipts
+        if: always() && steps.restore.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sportsvalue-state
+          overwrite: true
+          path: |
+            data/journal/
+            data/runtime/run-*.json
+            data/runtime/telegram-*.json
+            data/automation-state.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload daily reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-reports
+          path: reports/daily/
+          if-no-files-found: warn
+          retention-days: 90
