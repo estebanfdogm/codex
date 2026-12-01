@@ -1,5 +1,15 @@
 # Verificación de GitHub Actions — 1 de diciembre de 2026
 
+## Actualización: reportes informativos diarios funcionando
+
+A petición del usuario, se activó el modo `information` como ejecución diaria de `daily.yml` a las **08:00 America/Bogota**, desde el 2 de diciembre. Genera un documento nuevo con fecha/hora de Colombia, últimos resultados disponibles de Premier y LaLiga, fuentes y estado de los datos. Sin clave Odds API no publica cuotas ni agenda autenticada y mantiene «Hoy no apostar». No ofrece selecciones ni stakes sin validación.
+
+- [Primera ejecución diaria de prueba](https://github.com/estebanfdogm/codex/actions/runs/46752545246): éxito; **67 tests aprobados**, Markdown nuevo generado y entregado a Telegram a las 16:46. [Reporte en el resumen del run](https://github.com/estebanfdogm/codex/actions/runs/46752545246#summary-143019298527). El documento también está en el artefacto `daily-reports`.
+- [Segunda ejecución con otro runner](https://github.com/estebanfdogm/codex/actions/runs/46752731089): éxito; **67 tests aprobados**, recibos restaurados desde artefactos y entrega `already_sent`, sin duplicar el documento de hoy.
+- Ambas ejecuciones confirmaron `journal_modified=false`. Este modo no abre ni crea el diario original, no reinicia su reloj paper ni cambia el bankroll. Los recibos informativos están separados de los artefactos del diario.
+
+La migración del diario de Cloud y ODDS_API_KEY siguen pendientes para el modo completo `journal`, disponible únicamente por ejecución manual. **Esas tareas ya no impiden recibir información diaria para pruebas.** El programador local sigue desactivado. GitHub puede retrasar el horario programado. Las secciones siguientes conservan la evidencia de la configuración anterior a esta activación.
+
 ## Tests
 
 [Run manual verificado](https://github.com/estebanfdogm/codex/actions/runs/46750683024): éxito; **64 tests pasan** en Ubuntu, Python 3.12. Incluye restauración de saldo/reloj y rechazo de crear otro diario cuando existe uno documentado. Un test heredaba GITHUB_RUN_ATTEMPT del runner en los reintentos; ya está aislado. Los tests anteriores en rojo no representan el estado final.
