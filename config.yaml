@@ -1,0 +1,24 @@
+mode: real
+timezone: America/Bogota
+edge_min: 0.05
+kelly_fraction: 0.25
+max_bet_fraction: 0.02
+max_daily_fraction: 0.05
+max_daily_bets: 5
+odds_min: 1.50
+odds_max: 3.50
+min_calibration_samples: 100
+require_historical_validation: true
+min_disable_samples: 100
+min_clv_samples: 50
+closing_bookmaker: pinnacle
+closing_window_minutes: 20
+max_quote_age_minutes: 15
+api_daily_budget: 12
+api_reserve: 30
+http_attempts: 4
+cache_results_seconds: 5400
+cache_fixtures_seconds: 7200
+cache_history_seconds: 21600
+cache_odds_seconds: 300
+leagues: [E0, SP1]

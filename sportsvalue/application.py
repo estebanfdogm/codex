@@ -1,0 +1,44 @@
+"""Application transaction: updates -> settlement -> value -> durable outbox."""
+import json
+import os
+from pathlib import Path
+from .engine import generate_predictions,auto_settle,recalibrate,update_quotes,select_value,render_value,weekly
+from .ledger import aware
+from .tracker import process_updates,queue,short_id
+
+
+def import_legacy(state,fetch,repo):
+    if state.get('legacy_imported'):return
+    from .paper_study import restore_study
+    study=restore_study(fetch,repo)
+    for p in study:
+        ident=short_id(p)
+        state['predictions'].setdefault(ident,{**p,'short_id':ident})
+    state['legacy_imported']=True
+    state['legacy_note']='Original Cloud ledger and artifacts preserved externally; real account initialized only by /bankroll.'
+
+
+def cycle(state,telegram,http,at,config,action='daily',registry=None):
+    at=aware(at); mode=config['mode']
+    # Fetch updates before doing any other provider work; never log message contents.
+    for _ in range(10):
+        updates=telegram.updates(state['offset'])
+        process_updates(state,updates,telegram.chat,mode,at)
+        if len(updates)<100:break
+    histories=None;issues=[]
+    if action=='daily':
+        histories,issues=generate_predictions(state,http,at,config)
+    if action in {'daily','commands'}:
+        auto_settle(state,http,at,config,histories)
+        recalibrate(state,at,config)
+        weekly(state,at,config)
+    if action in {'daily','monitor'}:
+        issues+=update_quotes(state,http,at,config,monitor=action=='monitor')
+    state['sources']={'at':at.isoformat(),'issues':issues}
+    report=None
+    if action=='daily':
+        report=render_value(select_value(state,at,config,registry))
+        if report!='Hoy no hay apuestas con valor' and issues:
+            report+='\n\nFuentes: '+'; '.join(sorted(set(issues)))
+        queue(state,f'daily:{mode}:{at.date()}',report)
+    return {'mode':mode,'action':action,'report':report,'predictions':len(state['predictions']),'bets':len(state['bets']),'offset':state['offset'],'source_issues':issues}

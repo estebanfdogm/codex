@@ -1,132 +1,68 @@
-name: Daily paper report
+name: Sportsvalue bot
 on:
   schedule:
-    - cron: '0 13 * * *' # 08:00 America/Bogota (UTC-5, no DST)
+    - cron: '0 13 * * *' # 08:00 America/Bogota: análisis y reporte
+    - cron: '0 */3 * * *' # Comandos, resultados y estadísticas
+    - cron: '*/15 * * * *' # Solo cuotas dentro de la ventana previa al partido
   workflow_dispatch:
     inputs:
-      mode:
-        description: Information trial (no journal changes), or journal mode after migration
+      action:
+        description: Operación
         type: choice
-        options: [information, preview, journal]
-        default: information
-
+        options: [daily, commands, monitor]
+        default: daily
 permissions:
-  contents: read
+  contents: write
   actions: read
-
 concurrency:
   group: sportsvalue-daily-state
   cancel-in-progress: false
-
 jobs:
-  information:
-    if: github.event_name == 'schedule' || inputs.mode == 'information' || inputs.mode == 'preview'
+  bot:
+    if: github.ref_name == 'Proyectos-de-estudios'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
+      TZ: America/Bogota
       SPORTSVALUE_LOCAL_SCHEDULER: '0'
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[test]'
-      - run: python -m pytest -q
-      - name: Generate and deliver fresh information report
+      - name: Install
+        run: python -m pip install -e '.[test]'
+      - name: Tests
+        run: python -m pytest -q
+      - name: Scan tracked files and history for secrets
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/scan_secrets.py
+      - name: Run bot
         env:
           GH_TOKEN: ${{ github.token }}
+          MODE: ${{ vars.MODE }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-          PREVIEW_REPORT: ${{ inputs.mode == 'preview' && '1' || '0' }}
-        run: |
-          if [ "$PREVIEW_REPORT" = "1" ]; then
-            python scripts/daily_information.py --preview
-          else
-            python scripts/daily_information.py
-          fi
-      - name: Save prospective paper predictions
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sportsvalue-paper-study
-          overwrite: true
-          path: data/paper-study.json
-          if-no-files-found: warn
-          retention-days: 90
-      - name: Save information delivery receipts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sportsvalue-information-receipts
-          overwrite: true
-          path: data/information-receipts.json
-          if-no-files-found: warn
-          retention-days: 90
-      - name: Upload fresh information reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: daily-reports
-          path: |
-            reports/information/
-            reports/preview/
-          if-no-files-found: warn
-          retention-days: 90
-  report:
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'journal'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      SPORTSVALUE_LOCAL_SCHEDULER: '0'
-      BANKROLL_INITIAL_COP: ${{ vars.BANKROLL_INITIAL_COP || '100000' }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -e '.[test]'
-      - run: python -m pytest -q
-      # Required state is restored from a validated artifact, never reset silently.
-      - name: Restore persistent state
-        id: restore
+          WORKFLOW_SCHEDULE: ${{ github.event.schedule }}
+          BOT_ACTION: ${{ inputs.action || 'auto' }}
+        run: python scripts/run_bot.py --action "$BOT_ACTION"
+      - name: Telegram failure alert
+        if: failure()
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/action_state.py restore
-      - name: Build and deliver daily paper report
-        run: python -m sportsvalue daily --deliver
-      - name: Require confirmed Telegram delivery
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from sportsvalue.ledger import now
-          result = json.loads(Path(f'data/runtime/run-{now().date().isoformat()}.json').read_text())
-          if result['delivery'] not in {'sent', 'already_sent'}:
-              raise SystemExit('Report retained, but Telegram delivery is not confirmed. Configure secrets and retry this run; never reset the journal.')
-          PY
-      - name: Save journal and run receipts
-        if: always() && steps.restore.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: sportsvalue-state
-          overwrite: true
-          path: |
-            data/journal/
-            data/runtime/run-*.json
-            data/runtime/telegram-*.json
-            data/automation-state.json
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 90
-      - name: Upload daily reports
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/run_bot.py --action alert
+      - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: daily-reports
-          path: reports/daily/
-          if-no-files-found: warn
+          path: reports/live/
+          if-no-files-found: ignore
           retention-days: 90
