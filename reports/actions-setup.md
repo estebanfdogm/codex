@@ -1,0 +1,29 @@
+# Verificación de GitHub Actions — 1 de diciembre de 2026
+
+## Tests
+
+[Run manual verificado](https://github.com/estebanfdogm/codex/actions/runs/46750683024): éxito; **64 tests pasan** en Ubuntu, Python 3.12. Incluye restauración de saldo/reloj y rechazo de crear otro diario cuando existe uno documentado. Un test heredaba GITHUB_RUN_ATTEMPT del runner en los reintentos; ya está aislado. Los tests anteriores en rojo no representan el estado final.
+
+## Telegram
+
+Bot creado: [@EstebanSportsvaluePaperBot](https://t.me/EstebanSportsvaluePaperBot). Se envió `/start` desde la sesión del usuario, se verificó `getMe`, un único destinatario privado con el usuario exacto y `getChat`. `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` se guardaron directamente en GitHub Secrets mediante su interfaz; el run confirmó que el ID configurado coincide. No se usó el teléfono como ID y no se eligió entre varios destinatarios.
+
+Actions entregó `reporte.md` y su recepción se comprobó en Telegram a las 16:36 de Colombia. Es una copia identificada del [reporte publicado](https://github.com/estebanfdogm/codex/blob/Proyectos-de-estudios/reports/daily/2026-12-01.md), **no una nueva generación diaria**. Esta prueba no inicializó ni modificó el diario de producción.
+
+## Programación
+
+`daily.yml` conserva `0 13 * * *`: 08:00 America/Bogota. La rama por defecto es `Proyectos-de-estudios`. La variable de GitHub `BANKROLL_INITIAL_COP=100000` está guardada. El lanzador local y `daemon` requieren habilitación explícita y permanecen desactivados por defecto. No se encontraron procesos Python ni tareas programadas de Sportsvalue en este equipo. El chat anterior documenta que detuvo su scheduler de Cloud.
+
+GitHub puede retrasar las ejecuciones programadas; no garantiza puntualidad exacta. El workflow conserva los artefactos de estado y falla si falta el diario requerido, sin restablecer saldo ni reloj.
+
+## Cuotas
+
+`ODDS_API_KEY` pendiente. El panel oficial de The Odds API presenta inicio de sesión; no había sesión autenticada ni recibo del proveedor en el correo conectado. El usuario debe iniciar sesión en https://dash.the-odds-api.com/ o guardar su clave directamente en GitHub Secrets. No se solicitó ni publicó la clave en chat. No se ha confirmado acceso autenticado a cuotas.
+
+## Persistencia y ejecución diaria
+
+El diario original está documentado en el chat «Configurar apuestasdeportivas», en Cloud: `/workspace/codex/data/journal/ledger.sqlite3`. No está incluido en Git ni disponible en las carpetas locales revisadas. El reporte existente documenta 100.000 COP paper, cero exposición y paper obligatorio hasta **2026-12-29T13:03:58.474243-05:00**.
+
+Antes de ejecutar `Daily paper report`, recuperar una copia consistente del diario original y sus recibos (`data/runtime/run-*.json`, `telegram-*.json` si existen), validar integridad y migrarla a la persistencia de Actions. No reconstruir el historial desde un saldo ni crear otra fecha de inicio. Se añadió un bloqueo que reconoce el diario documentado y rechaza un bootstrap nuevo. Por esa razón no se inició un run diario de producción que inevitablemente fallaría sin el respaldo.
+
+El diario original, su saldo y su reloj no se han reiniciado. La persistencia remota de producción y la nueva generación diaria siguen sin verificar hasta completar la migración. Se mantiene paper al menos 28 días, sin transición automática a dinero real. Deportes y combinadas siguen bloqueados; no hubo acceso a Betplay, scraping ni colocación de apuestas.
