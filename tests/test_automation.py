@@ -18,6 +18,7 @@ def action(tmp_path,monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv('GITHUB_REPOSITORY','owner/repo')
     monkeypatch.setenv('GITHUB_RUN_ID','20')
+    monkeypatch.setenv('GITHUB_RUN_ATTEMPT','1')
     monkeypatch.setenv('BANKROLL_INITIAL_COP','100000')
     return tmp_path
 

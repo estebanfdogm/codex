@@ -47,9 +47,15 @@ def main():
     if bot.get('ok') is not True or bot['result'].get('is_bot') is not True:
         raise RuntimeError('Bot identity could not be verified.')
     print('Verified bot: @' + bot['result']['username'])
-    updates = request(base + 'getUpdates', {'allowed_updates': json.dumps(['message'])})
+    webhook = request(base + 'getWebhookInfo')
+    if webhook.get('ok') is not True or webhook['result'].get('url'):
+        raise RuntimeError('Bot webhook is active or unavailable; do not alter another receiver automatically.')
+    updates = request(base + 'getUpdates', {'allowed_updates': json.dumps(['message']), 'timeout': 15})
     if updates.get('ok') is not True:
         raise RuntimeError('Cannot verify /start updates.')
+    private_count = len({u.get('message', {}).get('chat', {}).get('id') for u in updates.get('result', [])
+                         if u.get('message', {}).get('chat', {}).get('type') == 'private'})
+    print(f'Received {len(updates.get("result", []))} updates; {private_count} distinct private chats. No IDs logged.')
     chat_id = select_chat(updates.get('result', []), os.environ.get('EXPECTED_TELEGRAM_USERNAME', ''))
     print(f'::add-mask::{chat_id}')
     configured = os.environ.get('TELEGRAM_CHAT_ID')
