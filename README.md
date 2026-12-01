@@ -20,9 +20,9 @@ Investigación de apuestas deportivas, informes diarios y simulación paper en P
 - Fase 1: backtest exploratorio de Premier y LaLiga, 2.280 partidos históricos. No demuestra rentabilidad consistente; **ningún deporte está habilitado**. Otras ligas, NBA, MLB, tenis y UFC siguen sin datasets ni backtests suficientes.
 - Fase 2: cuotas mínimas, Kelly 1/4, topes 2 % por ticket, 5 % diario, 10 % semanal, cinco tickets por día, diario transaccional y exportación CSV. Combinadas exploratorias de dos eventos, bloqueadas para recomendaciones y registros hasta validación conjunta.
 - Fase 3: reporte Markdown en español y entrega de documentos por Telegram verificados. El informe diario informativo incluye resultados recientes y estado de las fuentes. El reporte completo con cuotas, probabilidades, stakes y diario requiere completar sus datos y la migración del estado original.
-- Fase 4: GitHub Actions activo a las 13:00 UTC, 08:00 America/Bogota, en modo `information`. Dos ejecuciones manuales exitosas verificaron generación, entrega y restauración de recibos sin repetir el envío. **67 tests aprobados**. El programador local permanece desactivado.
+- Fase 4: GitHub Actions activo a las 13:00 UTC, 08:00 America/Bogota, en modo `information`, con seguimiento experimental de pronósticos. Ejecuciones manuales exitosas verificaron generación, entrega, restauración de recibos y conservación de los pronósticos originales. **71 tests aprobados**. El programador local permanece desactivado.
 
-El sistema actualmente genera **«Hoy no apostar»**: Telegram ya está configurado, pero faltan ODDS_API_KEY, verificación de lesiones/liquidez y deportes validados. No se sustituyen esos requisitos con datos ficticios. [Estado verificado y enlaces a los runs](reports/actions-setup.md).
+El reporte incluye **selecciones experimentales para comparar**, sin habilitar recomendaciones validadas: Telegram está configurado, pero faltan ODDS_API_KEY, verificación de lesiones/liquidez y deportes validados. No se sustituyen esos requisitos con datos ficticios. Los precios insuficientes se descartan expresamente como apuesta. [Estado verificado y enlaces a los runs](reports/actions-setup.md).
 
 ## Instalar y verificar
 

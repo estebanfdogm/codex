@@ -1,5 +1,15 @@
 # Verificación de GitHub Actions — 1 de diciembre de 2026
 
+## Actualización: selecciones experimentales y seguimiento funcionando
+
+[Prueba final con selecciones](https://github.com/estebanfdogm/codex/actions/runs/46756611210): éxito; **71 tests aprobados**, documento nuevo enviado y recepción verificada en Telegram a las **17:09 de Colombia**. [Reporte completo](https://github.com/estebanfdogm/codex/actions/runs/46756611210#summary-143033793403).
+
+Se registraron prospectivamente tres pronósticos para el 2 de diciembre: Liverpool contra Sunderland, Man City contra Leeds y Barcelona contra Ath Madrid. Son resultados 1X2 calculados por el modelo para comparar acierto/fallo, **no recomendaciones validadas para apostar**. El documento marca explícitamente que las cuotas publicadas de Liverpool y Barcelona no alcanzan su umbral matemático; incluso Man City mantiene bloqueada la elegibilidad por validación, lesiones y liquidez pendientes. Las cuotas son referencias del CSV, sin acceso a Betplay ni autenticación de Odds API.
+
+La primera prueba registró los pronósticos a las 17:07, antes de los partidos. La segunda los recuperó de `sportsvalue-paper-study` con sus timestamps originales, sin duplicarlos ni sustituirlos retrospectivamente. El reporte programado de las 08:00 incorpora ese seguimiento, admite hasta tres pronósticos nuevos al día cuando hay datos suficientes y comprueba resultados de días anteriores. No registra tickets ni stakes, no calcula ROI sin cuotas ejecutables y no toca el bankroll ni el diario original. El modo manual `preview` permite una prueba adicional sin reemplazar el recibo de la entrega diaria.
+
+La entrega y el seguimiento experimental sí funcionan. **Siguen pendientes ODDS_API_KEY, validación deportiva/contextual y migración del diario original para el modo completo `journal`**; no se declara que todo ese alcance esté terminado. Las secciones siguientes conservan los hitos anteriores.
+
 ## Actualización: reportes informativos diarios funcionando
 
 A petición del usuario, se activó el modo `information` como ejecución diaria de `daily.yml` a las **08:00 America/Bogota**, desde el 2 de diciembre. Genera un documento nuevo con fecha/hora de Colombia, últimos resultados disponibles de Premier y LaLiga, fuentes y estado de los datos. Sin clave Odds API no publica cuotas ni agenda autenticada y mantiene «Hoy no apostar». No ofrece selecciones ni stakes sin validación.
