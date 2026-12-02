@@ -94,7 +94,7 @@
       "text": "Hoy no hay apuestas con valor"
     },
     "initial-bankroll:real": {
-      "status": "pending",
+      "status": "sending",
       "text": "Bankroll real: 50,000 COP"
     },
     "update:100585966": {
