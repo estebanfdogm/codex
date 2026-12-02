@@ -117,6 +117,8 @@ python scripts/scan_secrets.py
 
 ## Accesos y evidencia pendientes
 
-ODDS_API_KEY y el saldo real deben estar configurados para calcular recomendaciones con cuotas actuales y stakes. La validación histórica continúa sin elegibilidad positiva y la muestra prospectiva inicial es insuficiente para recalibrar. Estas condiciones no se marcan como completadas por cambiar MODE.
+El saldo real de 50.000 COP ya quedó registrado y confirmado por Telegram. ODDS_API_KEY sigue pendiente para consultar cuotas actuales. La validación histórica continúa sin elegibilidad positiva y la muestra prospectiva inicial es insuficiente para recalibrar. Estas condiciones no se marcan como completadas por cambiar MODE.
 
 La comprobación en producción puede verificar datos disponibles, Telegram, persistencia y comandos de consulta. Registrar una apuesta realmente tomada y su resultado requiere la declaración del usuario; no se insertan ejemplos ficticios como apuestas reales para completar una prueba.
+
+[Verificación actual, runs y pasos pendientes](reports/real-mode-verification.md). El documento anterior `reports/actions-setup.md` conserva hitos de la configuración previa.
