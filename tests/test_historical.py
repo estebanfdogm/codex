@@ -98,6 +98,22 @@ def test_archive_cache_keeps_raw_csv_and_hash_without_redownload(tmp_path):
     assert (tmp_path/'E0-1920.csv').read_bytes()==raw
 
 
+def test_live_reuses_cached_two_digit_season_dates(tmp_path):
+    from sportsvalue.engine import load_histories
+    header=b'Date,HomeTeam,AwayTeam,FTHG,FTAG\n'
+    (tmp_path/'SP1-1718.csv').write_bytes(header+b'18/08/17,A,B,1,0\n')
+    c=load_config();c['leagues']=['SP1']
+    class Feed:
+        history_directory=tmp_path
+        calls=[]
+        def request(self,url,*args,**kwargs):
+            assert '/1819/' in url
+            self.calls.append(url);return header+b'17/08/2018,A,B,0,1\n'
+    feed=Feed();history,issues=load_histories(feed,datetime(2018,9,1,tzinfo=BOGOTA),c)
+    assert not issues and len(feed.calls)==1
+    assert [e.day for e in history['SP1']]==[date(2017,8,18),date(2018,8,17)]
+
+
 def test_unreliable_pinnacle_period_excluded_and_missing_close_is_not_imputed():
     raw=b'Date,HomeTeam,AwayTeam,FTHG,FTAG,B365H,PSH,PSCH\n22/07/2025,A,B,1,0,2,2,\n23/07/2025,C,D,1,0,2,2,2\n'
     p=parse(raw,'E0','2526')

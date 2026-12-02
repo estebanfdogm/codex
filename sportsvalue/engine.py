@@ -45,7 +45,8 @@ def parse_history(raw, code):
     events=[]
     for row in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
         try:
-            day=datetime.strptime(row['Date'],'%d/%m/%Y').date()
+            try:day=datetime.strptime(row['Date'],'%d/%m/%Y').date()
+            except ValueError:day=datetime.strptime(row['Date'],'%d/%m/%y').date()
             home,away=int(row['FTHG']),int(row['FTAG'])
             if home<0 or away<0:
                 continue
