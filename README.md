@@ -99,6 +99,8 @@ Todo el sistema usa America/Bogota:
 
 Los cambios de código/configuración en la rama por defecto también ejecutan tests, procesan comandos y revisan cuotas aplicables. Los commits de la rama `data` no disparan ese evento, evitando bucles de persistencia.
 
+Si un temporizador automático arranca después de las 08:00 y falta el reporte de ese día, recupera la generación diaria. Una alerta de fallos independiente de las dependencias y de config.yaml identifica la etapa que falló; no requiere que el código principal haya logrado arrancar.
+
 GitHub puede retrasar o agrupar ejecuciones programadas; esto no es un servidor 24/7 ni garantiza el instante exacto antes del inicio. Los comandos recibidos mientras no corre un job quedan pendientes en Telegram.
 
 Actions → **Sportsvalue bot** → Run workflow → acción `daily`, `commands` o `monitor`. No se necesita mantener encendido el computador. El programador local permanece desactivado.

@@ -30,6 +30,10 @@ def main():
         schedule=os.environ.get('WORKFLOW_SCHEDULE','')
         action='daily' if schedule=='0 13 * * *' else 'commands' if schedule=='0 */3 * * *' else 'monitor'
     store=GitStore()
+    # GitHub keeps only one pending concurrency job. A later timer recovers a
+    # daily report displaced/delayed by another pending job, without resending.
+    if args.action=='auto' and at.hour>=8 and f'daily:{config["mode"]}:{at.date()}' not in store.state['outbox']:
+        action='daily'
     http=HTTP(store.state,config)
     telegram=Telegram(http,os.environ.get('TELEGRAM_BOT_TOKEN'),os.environ.get('TELEGRAM_CHAT_ID'))
     def github_get(url):
