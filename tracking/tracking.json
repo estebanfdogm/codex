@@ -104,7 +104,8 @@
       "text": "/tomada ID cuota stake\n/omitida ID\n/resultado ID gano|perdio|nula\n/bankroll monto\n/resumen\n/pendientes"
     },
     "update:100585967": {
-      "status": "sending",
+      "message_id": 13,
+      "status": "sent",
       "text": "Modo: real\nSaldo: 50,000 COP\nLiquidadas: 0 · P/L: 0 COP\nROI: N/D · Yield: N/D\nDrawdown máximo: 0.0% · Racha: +0\nCLV: N/D (0)"
     }
   },
