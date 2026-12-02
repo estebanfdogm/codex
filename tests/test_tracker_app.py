@@ -168,6 +168,18 @@ class Feed:
                     'markets':[{'key':'h2h','outcomes':[{'name':'A','price':2.0},{'name':'Draw','price':3.5},{'name':'B','price':4.0}]}]} for book in ['pinnacle','bwin']]}]
 
 
+def test_daily_verifies_feeds_without_today_candidates_but_monitor_does_not():
+    from sportsvalue.engine import update_quotes
+    s=initial_state();cfg=load_config();calls=[]
+    class EmptyFeed:
+        def odds(self,sport,**kwargs):calls.append(sport);return []
+    assert update_quotes(s,EmptyFeed(),T,cfg,monitor=True)==[]
+    assert calls==[] and 'provider_health' not in s
+    assert update_quotes(s,EmptyFeed(),T,cfg)==[]
+    assert set(calls)=={'soccer_epl','soccer_spain_la_liga'}
+    assert all(v['status']=='ok' and v['events']==0 for v in s['provider_health'].values())
+
+
 def test_e2e_synthetic_data_model_value_report_commands_closing_settlement(tmp_path):
     s=initial_state();cfg=load_config();cfg.update(leagues=['E0'],min_calibration_samples=10,require_historical_validation=False)
     command(s,'/bankroll 100000','real',T)

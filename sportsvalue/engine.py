@@ -176,11 +176,16 @@ def auto_settle(state,http,at,config,histories=None):
 def update_quotes(state,http,at,config,monitor=False):
     issues=[]
     candidates=[p for p in state['predictions'].values() if aware(p['kickoff'])>at and (aware(p['kickoff']).date()==at.date()) and (not monitor or aware(p['kickoff'])-at<=timedelta(minutes=config['closing_window_minutes']))]
-    for code in {p['league'] for p in candidates}:
+    # Daily refresh also verifies the configured feeds when no match starts today.
+    # Monitors keep the narrow pregame window to preserve the monthly quota.
+    leagues={p['league'] for p in candidates} if monitor else set(config['leagues'])
+    for code in sorted(leagues):
         try:
             events=http.odds(SPORTS[code],ttl=config['cache_odds_seconds'])
         except ProviderError as error:
+            state.setdefault('provider_health',{})[code]={'at':at.isoformat(),'status':str(error)}
             issues.append(str(error));continue
+        state.setdefault('provider_health',{})[code]={'at':at.isoformat(),'status':'ok','events':len(events)}
         for p in [p for p in candidates if p['league']==code]:
             matches=[e for e in events if team_name(e.get('home_team',''))==team_name(p['home']) and team_name(e.get('away_team',''))==team_name(p['away']) and abs((aware(e['commence_time'])-aware(p['kickoff'])).total_seconds())<7200]
             if len(matches)!=1:
