@@ -1,5 +1,14 @@
 name: Sportsvalue bot
 on:
+  push:
+    branches: [Proyectos-de-estudios]
+    paths:
+      - 'sportsvalue/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'config.yaml'
+      - 'pyproject.toml'
+      - '.github/workflows/daily.yml'
   schedule:
     - cron: '0 13 * * *' # 08:00 America/Bogota: análisis y reporte
     - cron: '0 */3 * * *' # Comandos, resultados y estadísticas

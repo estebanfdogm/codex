@@ -1,4 +1,5 @@
 mode: real
+initial_bankroll_cop: 50000
 timezone: America/Bogota
 edge_min: 0.05
 kelly_fraction: 0.25

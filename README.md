@@ -4,7 +4,7 @@ Bot de análisis, recomendaciones condicionales y registro de apuestas introduci
 
 ## Modo y configuración
 
-`config.yaml` usa `mode: real` por defecto. La variable de entorno o de GitHub Actions `MODE=real|paper` tiene prioridad sobre el archivo. Las cuentas real y paper tienen movimientos separados. La cuenta real comienza sin saldo confirmado: establecerlo con `/bankroll 100000` solo si ese es el saldo que se quiere registrar. El saldo ficticio anterior no se convierte en dinero real.
+`config.yaml` usa `mode: real` por defecto. La variable de entorno o de GitHub Actions `MODE=real|paper` tiene prioridad sobre el archivo. Las cuentas real y paper tienen movimientos separados. El usuario eligió **50.000 COP reales iniciales**: `initial_bankroll_cop: 50000` los registra una sola vez si aún no hay movimientos en la cuenta real. Una ejecución posterior o cambiar ese campo no reinicia una cuenta existente; los ajustes siguientes se hacen con `/bankroll monto` y quedan auditados. El saldo ficticio anterior no se convierte en dinero real.
 
 Editar `config.yaml` en la rama por defecto `Proyectos-de-estudios`:
 
@@ -96,6 +96,8 @@ Todo el sistema usa America/Bogota:
 - `0 13 * * *`: reporte a las 08:00 Colombia.
 - `0 */3 * * *`: comandos, liquidación y estadísticas cada tres horas UTC.
 - `*/15 * * * *`: procesa comandos y revisa cuotas únicamente para partidos dentro de la ventana previa al inicio. Sin partidos elegibles no consulta cuotas.
+
+Los cambios de código/configuración en la rama por defecto también ejecutan tests, procesan comandos y revisan cuotas aplicables. Los commits de la rama `data` no disparan ese evento, evitando bucles de persistencia.
 
 GitHub puede retrasar o agrupar ejecuciones programadas; esto no es un servidor 24/7 ni garantiza el instante exacto antes del inicio. Los comandos recibidos mientras no corre un job quedan pendientes en Telegram.
 

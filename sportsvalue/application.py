@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from .engine import generate_predictions,auto_settle,recalibrate,update_quotes,select_value,render_value,weekly
 from .ledger import aware
-from .tracker import process_updates,queue,short_id
+from .tracker import process_updates,queue,short_id,command
 
 
 def import_legacy(state,fetch,repo):
@@ -23,6 +23,10 @@ def cycle(state,telegram,http,at,config,action='daily',registry=None):
     # Fetch updates before doing any other provider work; never log message contents.
     for _ in range(10):
         updates=telegram.updates(state['offset'])
+        if mode=='real' and not state['accounts']['real'] and config.get('initial_bankroll_cop') is not None:
+            reply=command(state,'/bankroll '+str(config['initial_bankroll_cop']),mode,at)
+            state['audit'].append({'at':at.isoformat(),'command':'/bankroll','mode':mode,'source':'user_authorized_initial_config'})
+            queue(state,'initial-bankroll:real',reply)
         process_updates(state,updates,telegram.chat,mode,at)
         if len(updates)<100:break
     histories=None;issues=[]

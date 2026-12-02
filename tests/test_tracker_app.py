@@ -202,3 +202,16 @@ def test_git_state_conflict_aborts_before_external_confirmation(tmp_path):
         second.save()
     recovered=GitStore(source,tmp_path/'recovered')
     assert balance(recovered.state,'real')==10000000
+
+
+def test_authorized_initial_real_bankroll_runs_once_without_resetting_adjustments():
+    s=initial_state();cfg=load_config()
+    class TG:
+        chat='123'
+        def updates(self,offset):return []
+    cycle(s,TG(),object(),T,cfg,'monitor',{})
+    assert balance(s,'real')==5000000 and len(s['accounts']['real'])==1
+    command(s,'/bankroll 45000','real',T+timedelta(minutes=1))
+    cycle(s,TG(),object(),T+timedelta(minutes=2),cfg,'monitor',{})
+    assert balance(s,'real')==4500000 and len(s['accounts']['real'])==2
+    assert s['accounts']['paper']==[]
