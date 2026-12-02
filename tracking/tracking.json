@@ -1,7 +1,13 @@
 {
   "accounts": {
     "paper": [],
-    "real": []
+    "real": [
+      {
+        "at": "2026-12-01T22:36:01.334607-05:00",
+        "delta": 5000000,
+        "target": 5000000
+      }
+    ]
   },
   "audit": [
     {
@@ -9,6 +15,18 @@
       "command": "/start",
       "mode": "real",
       "update_id": 100585966
+    },
+    {
+      "at": "2026-12-01T22:36:01.334607-05:00",
+      "command": "/bankroll",
+      "mode": "real",
+      "source": "user_authorized_initial_config"
+    },
+    {
+      "at": "2026-12-01T22:36:01.334607-05:00",
+      "command": "/resumen",
+      "mode": "real",
+      "update_id": 100585967
     }
   ],
   "bets": {},
@@ -68,17 +86,25 @@
   "disabled": {},
   "legacy_imported": true,
   "legacy_note": "Original Cloud ledger and artifacts preserved externally; real account initialized only by /bankroll.",
-  "offset": 100585967,
+  "offset": 100585968,
   "outbox": {
     "daily:real:2026-12-01": {
       "message_id": 10,
       "status": "sent",
       "text": "Hoy no hay apuestas con valor"
     },
+    "initial-bankroll:real": {
+      "status": "pending",
+      "text": "Bankroll real: 50,000 COP"
+    },
     "update:100585966": {
       "message_id": 9,
       "status": "sent",
       "text": "/tomada ID cuota stake\n/omitida ID\n/resultado ID gano|perdio|nula\n/bankroll monto\n/resumen\n/pendientes"
+    },
+    "update:100585967": {
+      "status": "pending",
+      "text": "Modo: real\nSaldo: 50,000 COP\nLiquidadas: 0 · P/L: 0 COP\nROI: N/D · Yield: N/D\nDrawdown máximo: 0.0% · Racha: +0\nCLV: N/D (0)"
     }
   },
   "predictions": {
@@ -283,7 +309,7 @@
   },
   "schema": 1,
   "sources": {
-    "at": "2026-12-01T22:29:20.725012-05:00",
+    "at": "2026-12-01T22:36:01.334607-05:00",
     "issues": []
   }
 }
