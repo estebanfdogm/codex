@@ -62,9 +62,13 @@ def load_histories(http, at, config, full=True):
     histories={}; issues=[]
     for code in config['leagues']:
         events=[]
-        for start in (range(2022,year+1) if full else [year]):
+        for start in (range(config.get('backtest_start_year',2022),year+1) if full else [year]):
             season=f'{start%100:02d}{(start+1)%100:02d}'
             urls=[f'https://www.football-data.co.uk/mmz4281/{season}/{code}.csv',f'https://football-data.co.uk/mmz4281/{season}/{code}.csv']
+            cache=Path(http.history_directory)/f'{code}-{season}.csv' if getattr(http,'history_directory',None) else None
+            if cache and cache.exists() and start<year:
+                events+=parse_history(cache.read_bytes(),code)
+                continue
             for url in urls:
                 try:
                     raw=http.request(url,'Football Data',ttl=config['cache_results_seconds'] if start==year else config['cache_history_seconds'],raw=True)
@@ -106,7 +110,7 @@ def generate_predictions(state,http,at,config):
     for pick in forecast(rows,histories,at):
         ident=short_id(pick)
         # Immutable prospective probabilities, never rewritten after outcomes.
-        state['predictions'].setdefault(ident,{**pick,'short_id':ident})
+        state['predictions'].setdefault(ident,{**pick,'short_id':ident,'history_start_year':config.get('backtest_start_year',2022)})
     return histories,issues
 
 
@@ -244,6 +248,7 @@ def select_value(state,at,config,registry=None):
         # Blend only the selected outcome, preserving binary probability semantics.
         prob=.5*prob+.5*p['live_market'][p['outcome']]
         if historical:
+            if p.get('history_start_year')!=config.get('backtest_start_year',2022):continue
             reference=p.get('reference_live',{})
             if not reference.get('probabilities') or at-aware(reference['at'])>timedelta(minutes=config['max_quote_age_minutes']):continue
             weight=state['historical_validation']['leagues'][p['league']]['own_weight']
@@ -253,9 +258,9 @@ def select_value(state,at,config,registry=None):
         quote=reference['odds'] if historical else minimum
         amount=stake(bank,prob,quote,budget,config)
         if amount<=0:continue
-        picks.append({'id':ident,'pick':p,'probability':prob,'minimum':minimum,'stake':amount,'edge':prob*minimum-1,'confidence':'media'})
+        picks.append({'id':ident,'pick':p,'probability':prob,'minimum':minimum,'stake':amount,'edge':prob*minimum-1,'confidence':'media','selection_edge':prob*quote-1})
     selected=[]
-    for row in sorted(picks,key=lambda r:(-r['edge'],r['id'])):
+    for row in sorted(picks,key=lambda r:(-r['selection_edge'],r['pick']['league'],r['pick']['home'],r['pick']['away'])):
         if len(selected)>=slots or budget<config['min_bet_cop']*100:break
         step=config['stake_step_cop']*100
         row['stake']=min(row['stake'],budget//step*step)

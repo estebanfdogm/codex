@@ -35,7 +35,7 @@ def test_closing_prices_never_change_probability_or_stake():
 
 def test_stake_minimum_rounding_never_overrides_caps_or_budget():
     c=load_config();bank=5_000_000
-    assert stake(bank,.526,2,250_000,c)==50_000
+    assert stake(bank,.3501,3,250_000,c)==50_000
     assert stake(bank,.7,2,40_000,c)==0
     assert stake(2_000_000,.7,2,250_000,c)==0
     assert stake(bank,.8,2,250_000,c)==100_000

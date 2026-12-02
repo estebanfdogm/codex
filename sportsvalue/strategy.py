@@ -11,7 +11,8 @@ RULES=['edge_min','kelly_fraction','max_bet_fraction','max_daily_fraction','max_
 
 
 def fingerprint(config):
-    return hashlib.sha256(json.dumps({k:config[k] for k in RULES},sort_keys=True).encode()).hexdigest()
+    keys=RULES+['backtest_start_year','backtest_min_bets','backtest_confidence']
+    return hashlib.sha256(json.dumps({k:config[k] for k in keys},sort_keys=True).encode()).hexdigest()
 
 
 def stake(bank, probability, odds, budget, config):

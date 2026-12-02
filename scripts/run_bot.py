@@ -35,6 +35,7 @@ def main():
     if args.action=='auto' and at.hour>=8 and f'daily:{config["mode"]}:{at.date()}' not in store.state['outbox']:
         action='daily'
     http=HTTP(store.state,config)
+    http.history_directory=store.directory/'research'/'football-data'
     telegram=Telegram(http,os.environ.get('TELEGRAM_BOT_TOKEN'),os.environ.get('TELEGRAM_CHAT_ID'))
     def github_get(url):
         return http.request(url,'GitHub',headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'},raw=True)

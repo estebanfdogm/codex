@@ -33,7 +33,8 @@ def parse(raw,league,season):
     rows=[];seen=set()
     for source in reader:
         try:
-            day=datetime.strptime(source['Date'],'%d/%m/%Y').date()
+            try:day=datetime.strptime(source['Date'],'%d/%m/%Y').date()
+            except ValueError:day=datetime.strptime(source['Date'],'%d/%m/%y').date()
             hg,ag=int(source['FTHG']),int(source['FTAG'])
             if hg<0 or ag<0 or day>=date(2025,7,23):continue
             ident=(day,source['HomeTeam'],source['AwayTeam'])
@@ -73,11 +74,11 @@ def predictions(rows,min_training=200,min_team=5):
     """All games on a date are predicted before ANY result on that date is learned."""
     output=[]
     for league in sorted({r['league'] for r in rows}):
-        model=Football();counts=defaultdict(int)
+        model=Football();counts=defaultdict(int);latest=None
         for day,group in groupby(sorted([r for r in rows if r['league']==league],key=lambda r:r['day']),key=lambda r:r['day']):
             batch=list(group)
             for r in sorted(batch,key=lambda r:(r['home'],r['away'])):
-                if model.count>=min_training and min(counts[r['home']],counts[r['away']])>=min_team and r['opening'] and r['offer']:
+                if model.count>=min_training and latest is not None and (day-latest).days<=14 and min(counts[r['home']],counts[r['away']])>=min_team and r['opening'] and r['offer']:
                     own=model.predict(r['home'],r['away'])
                     output.append({**r,'own':own,'market':no_vig(r['opening']),
                                    'y':0 if r['hg']>r['ag'] else 1 if r['hg']==r['ag'] else 2,
@@ -85,6 +86,7 @@ def predictions(rows,min_training=200,min_team=5):
             for r in batch:
                 model.update(r['home'],r['away'],r['hg'],r['ag'])
                 counts[r['home']]+=1;counts[r['away']]+=1
+            latest=day
     return sorted(output,key=lambda r:(r['day'],r['league'],r['home'],r['away']))
 
 
