@@ -14,7 +14,7 @@ from .models import Football
 from .reporting import text
 from .value import minimum_odds
 
-LEAGUES = {'E0': 'Premier League', 'SP1': 'LaLiga'}
+LEAGUES = {'E0': 'Premier League', 'SP1': 'LaLiga', 'I1':'Serie A', 'D1':'Bundesliga', 'F1':'Ligue 1'}
 FIXTURES_URL = 'https://www.football-data.co.uk/fixtures.csv'
 
 
@@ -64,7 +64,7 @@ def forecast(rows, histories, at):
                 key = '|'.join((code, kickoff.isoformat(), home, away))
                 candidates.append({'id': key, 'league': code, 'home': home, 'away': away,
                                    'kickoff': kickoff.isoformat(), 'generated_at': at.isoformat(),
-                                   'outcome': outcome, 'probability': p, 'reference': reference,
+                                   'outcome': outcome, 'probability': p, 'own_probabilities': probabilities, 'reference': reference,
                                    'minimum_odds': minimum_odds(p), 'model': 'Poisson-Elo-v1-unvalidated',
                                    'result': None})
             except (ValueError, KeyError, TypeError):

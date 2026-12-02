@@ -26,6 +26,7 @@ class ProviderError(RuntimeError):
 class HTTP:
     def __init__(self, state, config, clock=time.time, sleep=time.sleep, opener=None):
         self.state, self.config, self.clock, self.sleep, self.opener = state, config, clock, sleep, opener or build_opener(SafeRedirect()).open
+        self.sports=set()
 
     def request(self, url, provider, fields=None, headers=None, ttl=0, raw=False, idempotent=False):
         # URL never contains secrets; odds auth is sent in a header.
@@ -37,9 +38,19 @@ class HTTP:
         if provider == 'Odds API':
             usage = self.state.setdefault('quota', {})
             day = __import__('datetime').datetime.fromtimestamp(self.clock(), __import__('zoneinfo').ZoneInfo('America/Bogota')).date().isoformat()
+            month=day[:7]
+            usage.setdefault('month',month)
+            if usage['month']!=month:
+                usage.update(month=month,used_month=0)
+                usage.pop('remaining',None)
             if usage.get('day') != day:
                 usage.update(day=day, used_today=0)
-            if usage.get('remaining', 10**9) <= self.config['api_reserve'] or usage.get('used_today', 0) >= self.config['api_daily_budget']:
+            import calendar
+            days_left=calendar.monthrange(int(day[:4]),int(day[5:7]))[1]-int(day[8:])+1
+            remaining=min(usage.get('remaining',self.config.get('api_monthly_budget',500)),self.config.get('api_monthly_budget',500)-usage.get('used_month',0))
+            daily=min(self.config['api_daily_budget'],max(0,(remaining+usage.get('used_today',0)-self.config['api_reserve'])//days_left))
+            estimated=2
+            if remaining-estimated<self.config['api_reserve'] or usage.get('used_today',0)+estimated>daily:
                 raise ProviderError(provider, 'cuota reservada')
         data = None if fields is None else urlencode(fields).encode()
         attempts = int(self.config.get('http_attempts', 4))
@@ -50,7 +61,9 @@ class HTTP:
                     body = response.read()
                     if provider == 'Odds API':
                         usage = self.state['quota']
-                        usage['used_today'] = usage.get('used_today', 0) + int(response.headers.get('x-requests-last', 1))
+                        cost=int(response.headers.get('x-requests-last', 1))
+                        usage['used_today'] = usage.get('used_today', 0) + cost
+                        usage['used_month'] = usage.get('used_month', 0) + cost
                         if response.headers.get('x-requests-remaining'):
                             usage['remaining'] = int(response.headers['x-requests-remaining'])
                 parsed = body if raw else json.loads(body)
@@ -76,6 +89,9 @@ class HTTP:
                 raise ProviderError(provider, 'respuesta inválida') from None
 
     def odds(self, sport, endpoint='odds', ttl=300):
+        if sport not in self.sports and len(self.sports)>=self.config.get('api_max_leagues_per_execution',2):
+            raise ProviderError('Odds API','límite de ligas por ejecución')
+        self.sports.add(sport)
         key = os.environ.get('ODDS_API_KEY')
         if not key:
             raise ProviderError('Odds API', 'clave pendiente')

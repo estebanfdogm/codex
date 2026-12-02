@@ -15,8 +15,9 @@ from .market import consensus,blend
 from .paper_study import forecast,LEAGUES
 from .tracker import balance,metrics,queue,settle_bet,short_id,summary
 from .transport import ProviderError
+from .strategy import limits,stake,qualified
 
-SPORTS = {'E0':'soccer_epl','SP1':'soccer_spain_la_liga'}
+SPORTS = {'E0':'soccer_epl','SP1':'soccer_spain_la_liga','I1':'soccer_italy_serie_a','D1':'soccer_germany_bundesliga','F1':'soccer_france_ligue_one'}
 
 
 def load_config(path='config.yaml', mode=None):
@@ -25,7 +26,7 @@ def load_config(path='config.yaml', mode=None):
         config['mode'] = mode
     if config['mode'] not in {'real','paper'} or config['timezone'] != 'America/Bogota':
         raise ValueError('MODE o zona horaria inválidos')
-    for name in ['edge_min','kelly_fraction','max_bet_fraction','max_daily_fraction']:
+    for name in ['edge_min','kelly_fraction','max_bet_fraction','max_daily_fraction','max_daily_loss_fraction','max_weekly_loss_fraction']:
         if not isinstance(config[name],(int,float)) or not math.isfinite(config[name]) or not 0<config[name]<=1:
             raise ValueError(f'Config inválida: {name}')
     for name in ['max_daily_bets','min_calibration_samples','min_disable_samples','min_clv_samples','api_daily_budget','api_reserve','http_attempts','closing_window_minutes','max_quote_age_minutes','cache_results_seconds','cache_fixtures_seconds','cache_history_seconds','cache_odds_seconds']:
@@ -33,6 +34,10 @@ def load_config(path='config.yaml', mode=None):
             raise ValueError(f'Config inválida: {name}')
     if not 1<config['odds_min']<=config['odds_max'] or not set(config['leagues']) <= set(LEAGUES):
         raise ValueError('Rango de cuotas o ligas inválidos')
+    for name in ['min_bet_cop','max_bet_cop','stake_step_cop','api_monthly_budget','api_max_leagues_per_execution','backtest_min_bets','backtest_bootstrap_samples']:
+        if not isinstance(config[name],int) or isinstance(config[name],bool) or config[name]<=0:raise ValueError('Config inválida: '+name)
+    if config['min_bet_cop']>config['max_bet_cop'] or config['min_bet_cop']%config['stake_step_cop'] or not set(config['backtest_leagues'])<=set(LEAGUES):raise ValueError('Mínimo o ligas inválidos')
+    if not .8<=config['backtest_confidence']<1 or not all(0<=w<=1 for w in config['backtest_weights']):raise ValueError('Backtest inválido')
     return config
 
 
@@ -179,7 +184,11 @@ def update_quotes(state,http,at,config,monitor=False):
     # Daily refresh also verifies the configured feeds when no match starts today.
     # Monitors keep the narrow pregame window to preserve the monthly quota.
     leagues={p['league'] for p in candidates} if monitor else set(config['leagues'])
-    for code in sorted(leagues):
+    ordered=sorted(leagues)
+    if ordered:
+        offset=at.date().toordinal()%len(ordered)
+        ordered=(ordered[offset:]+ordered[:offset])[:config['api_max_leagues_per_execution']]
+    for code in ordered:
         try:
             events=http.odds(SPORTS[code],ttl=config['cache_odds_seconds'])
         except ProviderError as error:
@@ -206,7 +215,8 @@ def update_quotes(state,http,at,config,monitor=False):
             book=config['closing_bookmaker']
             if book in markets:
                 price=markets[book][p['outcome']]
-                p['reference_live']={'odds':price,'at':latest[book],'book':book}
+                from .market import no_vig
+                p['reference_live']={'odds':price,'at':latest[book],'book':book,'probabilities':no_vig(markets[book])}
                 if monitor:
                     for b in state['bets'].values():
                         if b['prediction_id']==p['short_id'] and b['placed_at']<latest[book] and not b.get('result'):
@@ -219,31 +229,36 @@ def update_quotes(state,http,at,config,monitor=False):
 def select_value(state,at,config,registry=None):
     mode=config['mode']; bank=balance(state,mode)
     if bank is None or bank<=0:return []
-    pending=sum(b['stake'] for b in state['bets'].values() if b['mode']==mode and not b.get('result'))
-    day_bets=[b for b in state['bets'].values() if b['mode']==mode and aware(b['placed_at']).date()==at.date()]
-    slots=max(0,config['max_daily_bets']-len(day_bets))
-    budget=min(max(0,bank-pending),max(0,int(bank*config['max_daily_fraction'])-sum(b['stake'] for b in day_bets)))
+    slots,budget=limits(bank,[b for b in state['bets'].values() if b['mode']==mode],at,config)
     calibration=state.get('calibration',{})
-    if calibration.get('samples',0)<config['min_calibration_samples'] or not calibration.get('validated',False):return []
+    prospective=calibration.get('samples',0)>=config['min_calibration_samples'] and calibration.get('validated',False)
     picks=[]
     for ident,p in state['predictions'].items():
         if not at<aware(p['kickoff']) or aware(p['kickoff']).date()!=at.date() or mode in p.get('omitted_modes',[]) or mode+':'+ident in state['bets']:continue
         if any(k in state['disabled'] for k in ['sport:football',f'league:{p["league"]}','market:1X2']):continue
-        if config['require_historical_validation'] and (registry or {}).get(f'{p["league"]}-prueba',{}).get('eligible') is not True:continue
+        historical=qualified(state,p['league'],config)
+        if not historical and not prospective:continue
+        if not historical and config['require_historical_validation'] and (registry or {}).get(f'{p["league"]}-prueba',{}).get('eligible') is not True:continue
         if not p.get('live_market') or not p.get('live_at') or at-aware(p['live_at'])>timedelta(minutes=config['max_quote_age_minutes']):continue
         prob=calibrated(p['probability'],calibration.get('temperature',1.))
         # Blend only the selected outcome, preserving binary probability semantics.
         prob=.5*prob+.5*p['live_market'][p['outcome']]
+        if historical:
+            reference=p.get('reference_live',{})
+            if not reference.get('probabilities') or at-aware(reference['at'])>timedelta(minutes=config['max_quote_age_minutes']):continue
+            weight=state['historical_validation']['leagues'][p['league']]['own_weight']
+            prob=weight*p['probability']+(1-weight)*reference['probabilities'][p['outcome']]
         minimum=max(config['odds_min'],(math.floor((1+config['edge_min'])/prob*100)+1)/100)
         if minimum>config['odds_max']:continue
-        kelly=max(0,(prob*minimum-1)/(minimum-1))*config['kelly_fraction']
-        amount=int(min(bank*kelly,bank*config['max_bet_fraction'],budget)//100)*100
+        quote=reference['odds'] if historical else minimum
+        amount=stake(bank,prob,quote,budget,config)
         if amount<=0:continue
         picks.append({'id':ident,'pick':p,'probability':prob,'minimum':minimum,'stake':amount,'edge':prob*minimum-1,'confidence':'media'})
     selected=[]
     for row in sorted(picks,key=lambda r:(-r['edge'],r['id'])):
-        if len(selected)>=slots or budget<100:break
-        row['stake']=min(row['stake'],budget//100*100)
+        if len(selected)>=slots or budget<config['min_bet_cop']*100:break
+        step=config['stake_step_cop']*100
+        row['stake']=min(row['stake'],budget//step*step)
         budget-=row['stake'];selected.append(row)
     return selected
 

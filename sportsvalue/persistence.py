@@ -33,9 +33,12 @@ class GitStore:
             raise StateConflict('Persistencia Git: '+args[0])
         return result.stdout.strip()
 
-    def save(self,message='Update Telegram tracking state'):
+    def save(self,message='Update Telegram tracking state',extra_paths=()):
         export_state(self.state,self.path)
         self.git(['add','tracking/'])
+        for path in extra_paths:
+            if path!='research/':raise StateConflict('Ruta adicional no permitida')
+            self.git(['add',path])
         changed=subprocess.run(['git','diff','--cached','--quiet'],cwd=self.directory).returncode
         if changed==0:return
         if changed!=1:raise StateConflict('No se pudo comparar el estado')
