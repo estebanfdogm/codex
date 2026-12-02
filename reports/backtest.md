@@ -115,3 +115,13 @@ Stakes en centavos internos; Kelly fraccional elevado al mínimo solo si caben t
 Los archivos y sus SHA-256 se conservan en research/football-data/manifest.json en la rama data. Backtest.json conserva métricas, calibración, configuración y decisiones. No se mezclan apuestas simuladas con el diario real.
 
 [Descripción de columnas y calidad de cuotas](https://www.football-data.co.uk/data.php) · [Notas del CSV](https://www.football-data.co.uk/notes.txt)
+
+## Integración diaria final
+
+[Run diario verificado](https://github.com/estebanfdogm/codex/actions/runs/46811751093): éxito, **99 tests aprobados**, escaneo de 437 objetos Git sin coincidencias. Se corrigió el lector diario para aceptar los años de dos dígitos de LaLiga 2017/18; el backtest ya los admitía y sus resultados no cambian. El bot reutilizó la caché, mantuvo 50.000 COP reales, cero apuestas y mostró:
+
+```text
+Hoy no hay apuestas con valor
+Ninguna liga/mercado supera el filtro histórico.
+Cuotas: 492 requests restantes.
+```

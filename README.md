@@ -140,3 +140,5 @@ La comprobación en producción puede verificar datos disponibles, Telegram, per
 [Verificación actual, runs y pasos pendientes](reports/real-mode-verification.md). El documento anterior `reports/actions-setup.md` conserva hitos de la configuración previa.
 
 Último backtest verificado: [98 tests aprobados](https://github.com/estebanfdogm/codex/actions/runs/46811096585), 40 CSV y 14.359 partidos. Ninguna liga 1X2 habilitada. Informe por liga, intervalos y calibración en [reports/backtest.md](reports/backtest.md).
+
+Integración diaria posterior: [99 tests aprobados y ejecución correcta](https://github.com/estebanfdogm/codex/actions/runs/46811751093), 492 requests restantes; saldo real conservado.

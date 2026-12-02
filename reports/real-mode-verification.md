@@ -38,3 +38,5 @@ La actualización diaria consulta las ligas configuradas aunque no haya candidat
 ## Actualización: validación histórica ejecutada
 
 [Run final](https://github.com/estebanfdogm/codex/actions/runs/46811096585): 98 tests aprobados, 40 CSV de 2017/18 a 2024/25, 14.359 partidos y resumen enviado por Telegram (message_id 17). La rama data conserva la caché sin cambios entre runs. [Informe completo](backtest.md). Ninguna liga/mercado pasa los criterios: Premier 121 apuestas, ROI −14,78%, CLV −6,44%; las otras ligas no generan apuestas con los pesos seleccionados en desarrollo y las reglas de ejecución. Los resultados históricos ya pueden reemplazar el requisito de muestra prospectiva si una liga pasa; esta ejecución no habilitó ninguna. El bankroll real conserva un único movimiento de 50.000 COP y cero apuestas declaradas.
+
+Integración final posterior: [run diario](https://github.com/estebanfdogm/codex/actions/runs/46811751093) con 99 tests aprobados, lector de fechas históricas corregido y 492 requests restantes. Sin incidencias de fuentes; histórico no elegible aplicado, bankroll e historial conservados.
