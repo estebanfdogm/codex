@@ -3,11 +3,11 @@
 Desarrollo: 2018-07-01 a 2021-07-01 (exclusivo). Prueba final: 2021-07-01 a 2025-05-25.
 Modelo Poisson-Elo con actualización diaria: todas las predicciones del día se calculan antes de incorporar sus resultados. Cuotas PS previas al cierre para probabilidades no-vig, B365 previas al cierre para el precio simulado; PSC solo para medir CLV.
 Las cuotas previas al cierre del archivo no son necesariamente la primera cuota de apertura y no tienen hora de observación. No son precios ejecutados en Betplay. Se excluyen datos desde el 23/07/2025 por la incidencia de Pinnacle documentada por la fuente.
-Bootstrap por bloques de semana: 3000 réplicas; IC por liga 99.0%, Bonferroni para cobertura familiar 95% en las cinco ligas.
+Bootstrap por bloques de semana: 3000 réplicas; cada IC 99.5%, Bonferroni para cobertura familiar 95% en ROI y CLV de las cinco ligas. Intervalos condicionales a las apuestas simuladas; no se reentrena el modelo en cada réplica.
 
 | Liga | Mercado | Apuestas | ROI / yield | IC ROI | DD máx. atribuido | CLV justo | IC CLV | Log-loss | Brier | ECE | Habilitada |
 |---|---|---:|---:|---|---:|---:|---|---:|---:|---:|---|
-| Premier League | 1X2 | 121 | -14.78% | -43.42% / 13.63% | 29.76% | -6.44% | -7.92% / -4.95% | 0.9509 | 0.5637 | 0.86% | No |
+| Premier League | 1X2 | 121 | -14.78% | -45.39% / 14.89% | 29.76% | -6.44% | -8.06% / -4.81% | 0.9509 | 0.5637 | 0.86% | No |
 | LaLiga | 1X2 | 0 | N/D | N/D / N/D | 0.00% | N/D | N/D / N/D | 0.9658 | 0.5737 | 1.58% | No |
 | Serie A | 1X2 | 0 | N/D | N/D / N/D | 0.00% | N/D | N/D / N/D | 0.9724 | 0.5795 | 1.28% | No |
 | Bundesliga | 1X2 | 0 | N/D | N/D / N/D | 0.00% | N/D | N/D / N/D | 0.9851 | 0.5866 | 1.07% | No |
