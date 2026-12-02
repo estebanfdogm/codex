@@ -94,7 +94,8 @@
       "text": "Hoy no hay apuestas con valor"
     },
     "initial-bankroll:real": {
-      "status": "sending",
+      "message_id": 12,
+      "status": "sent",
       "text": "Bankroll real: 50,000 COP"
     },
     "update:100585966": {
