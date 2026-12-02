@@ -133,8 +133,10 @@ python scripts/scan_secrets.py
 
 ## Accesos y evidencia pendientes
 
-El saldo real de 50.000 COP ya quedó registrado y confirmado por Telegram. ODDS_API_KEY ya está guardada en GitHub Secrets y verificada desde Actions: Premier League y LaLiga respondieron correctamente. La validación histórica continúa sin elegibilidad positiva y la muestra prospectiva inicial es insuficiente para recalibrar. Estas condiciones no se marcan como completadas por cambiar MODE.
+El saldo real de 50.000 COP ya quedó registrado y confirmado por Telegram. ODDS_API_KEY ya está guardada en GitHub Secrets y verificada desde Actions: Premier League y LaLiga respondieron correctamente. La validación histórica ya se ejecutó: ninguna liga superó el filtro. La muestra prospectiva inicial sigue siendo insuficiente para recalibrar; no es necesario esperar esa muestra si una futura validación histórica independiente cumple los criterios. El modo real no sustituye esos criterios.
 
 La comprobación en producción puede verificar datos disponibles, Telegram, persistencia y comandos de consulta. Registrar una apuesta realmente tomada y su resultado requiere la declaración del usuario; no se insertan ejemplos ficticios como apuestas reales para completar una prueba.
 
 [Verificación actual, runs y pasos pendientes](reports/real-mode-verification.md). El documento anterior `reports/actions-setup.md` conserva hitos de la configuración previa.
+
+Último backtest verificado: [98 tests aprobados](https://github.com/estebanfdogm/codex/actions/runs/46811096585), 40 CSV y 14.359 partidos. Ninguna liga 1X2 habilitada. Informe por liga, intervalos y calibración en [reports/backtest.md](reports/backtest.md).

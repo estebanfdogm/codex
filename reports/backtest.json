@@ -1,0 +1,2688 @@
+{
+  "schema": 1,
+  "model_version": "Poisson-Elo-historical-v2",
+  "strategy_fingerprint": "73be57968c753d74718acd9b7de4d68e24cf936a37a3c1d2bce82d857eb49db0",
+  "development": [
+    "2018-07-01",
+    "2021-07-01"
+  ],
+  "holdout": [
+    "2021-07-01",
+    "2025-05-25"
+  ],
+  "confidence_family": 0.95,
+  "confidence_per_league": 0.995,
+  "manifest": [
+    {
+      "league": "E0",
+      "season": "1718",
+      "rows": 380,
+      "sha256": "4f3389365ef3f7ac966764ed8ba67cf3b79f5aebed18dd224099c4b2c98bc67b",
+      "url": "https://www.football-data.co.uk/mmz4281/1718/E0.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "E0",
+      "season": "1819",
+      "rows": 380,
+      "sha256": "7c096b3c2ecd54c6993d22eeea73450c2bde11e3457238b226b8f43c62dfc35e",
+      "url": "https://www.football-data.co.uk/mmz4281/1819/E0.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "E0",
+      "season": "1920",
+      "rows": 380,
+      "sha256": "100037618b94f94057400bb02bf6bac4ef74ddaa58cde4b38370839c39caee61",
+      "url": "https://www.football-data.co.uk/mmz4281/1920/E0.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "E0",
+      "season": "2021",
+      "rows": 380,
+      "sha256": "5afe63f69401457b8354eaacee24f9a3e520b3c3af6329564a9783e20d789c62",
+      "url": "https://www.football-data.co.uk/mmz4281/2021/E0.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "E0",
+      "season": "2122",
+      "rows": 380,
+      "sha256": "335afcbabeb2939fa10ab39ba3e8215072d0b577cb8d0705c1e44c56e934e703",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/E0.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "E0",
+      "season": "2223",
+      "rows": 380,
+      "sha256": "8442792d3b614c94ea3cf381bd2736805889cc1713169035368fff19c3d02380",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/E0.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "E0",
+      "season": "2324",
+      "rows": 380,
+      "sha256": "b2e057b0ed959f198b0f63d2391c01239f3608e6de5db68edab3f88e04d07ff3",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/E0.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "E0",
+      "season": "2425",
+      "rows": 380,
+      "sha256": "d0c8ce4a96d886cf60cf101f570f4a3893844226f91c7bd769eb568c49edbfa4",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/E0.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "SP1",
+      "season": "1718",
+      "rows": 380,
+      "sha256": "5786719e06d1a5387cb90fac71597c890f496df19e8e1aa868bbc852f7e730fd",
+      "url": "https://www.football-data.co.uk/mmz4281/1718/SP1.csv",
+      "paired_odds": 379
+    },
+    {
+      "league": "SP1",
+      "season": "1819",
+      "rows": 380,
+      "sha256": "9b8cece2c85e90e382b30dc4fc5046534f12c6d2b0efa74cd7d1d52e90a0c201",
+      "url": "https://www.football-data.co.uk/mmz4281/1819/SP1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "SP1",
+      "season": "1920",
+      "rows": 380,
+      "sha256": "a05d5d60eee0b1414c56d6d6817f860cdc620e206234069a1886c98a8cb318da",
+      "url": "https://www.football-data.co.uk/mmz4281/1920/SP1.csv",
+      "paired_odds": 378
+    },
+    {
+      "league": "SP1",
+      "season": "2021",
+      "rows": 380,
+      "sha256": "b4137db923101f464e8403c4973acbfaf7d71724ce93b4336fad580e894d9591",
+      "url": "https://www.football-data.co.uk/mmz4281/2021/SP1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "SP1",
+      "season": "2122",
+      "rows": 380,
+      "sha256": "2d9e619700712823d15716c07715133f8c3b1a09046930dcfc785a38633dee2e",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/SP1.csv",
+      "paired_odds": 379
+    },
+    {
+      "league": "SP1",
+      "season": "2223",
+      "rows": 380,
+      "sha256": "53348112526b5165539df240be350083989bb258f30c0ff7cacbc0165ca7e4b3",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/SP1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "SP1",
+      "season": "2324",
+      "rows": 380,
+      "sha256": "5323f596c7ed318e4bce95557a369d809d98501fa499ea5f41350cd45cf3c7d9",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/SP1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "SP1",
+      "season": "2425",
+      "rows": 380,
+      "sha256": "c086e96d6a53f6e6c0fce4e35db0d1728c773b4362323da0161a34769e315a36",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/SP1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "I1",
+      "season": "1718",
+      "rows": 380,
+      "sha256": "664a8874d3a33923036120c4162e72f13887e0897b51effe27f89969c79c335d",
+      "url": "https://www.football-data.co.uk/mmz4281/1718/I1.csv",
+      "paired_odds": 379
+    },
+    {
+      "league": "I1",
+      "season": "1819",
+      "rows": 380,
+      "sha256": "2baea8a1fb31096960b5f5797d31dbb6b454eb41b00845e6b0b79feb82a0e3d0",
+      "url": "https://www.football-data.co.uk/mmz4281/1819/I1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "I1",
+      "season": "1920",
+      "rows": 380,
+      "sha256": "f33233e0c428ebe4f7cb854c4a504e0b59c4e009ee8b679269486e26afdc575b",
+      "url": "https://www.football-data.co.uk/mmz4281/1920/I1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "I1",
+      "season": "2021",
+      "rows": 380,
+      "sha256": "c09196fa18877547442807d375317299947abdd6d51a5e0df044cc6026e13f36",
+      "url": "https://www.football-data.co.uk/mmz4281/2021/I1.csv",
+      "paired_odds": 378
+    },
+    {
+      "league": "I1",
+      "season": "2122",
+      "rows": 380,
+      "sha256": "6a9555d5a90e652a883fd2862a52545c06e264016cd770347c067a6d7c993170",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/I1.csv",
+      "paired_odds": 379
+    },
+    {
+      "league": "I1",
+      "season": "2223",
+      "rows": 380,
+      "sha256": "9960837f37a97ae700f876c87b85a8b7a2f5a5d05a53077830c21b9db8880c45",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/I1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "I1",
+      "season": "2324",
+      "rows": 380,
+      "sha256": "343a89db026fe4204ebeabd663cdfee8d02a45457828fc1cb63fa630ca170723",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/I1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "I1",
+      "season": "2425",
+      "rows": 380,
+      "sha256": "79d87a5b18771e066ac7419b7876bfd9771a68ca117a9712375d6bc9685abee3",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/I1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "D1",
+      "season": "1718",
+      "rows": 306,
+      "sha256": "033227408247769568111af49de2a50f6951c87e6d43f9e1a01e73d647bced3e",
+      "url": "https://www.football-data.co.uk/mmz4281/1718/D1.csv",
+      "paired_odds": 306
+    },
+    {
+      "league": "D1",
+      "season": "1819",
+      "rows": 306,
+      "sha256": "f03ee41b741aca9c43cbafb800bbc6f01ca9d7ed19c1a9dd4c309389280cfe11",
+      "url": "https://www.football-data.co.uk/mmz4281/1819/D1.csv",
+      "paired_odds": 305
+    },
+    {
+      "league": "D1",
+      "season": "1920",
+      "rows": 306,
+      "sha256": "0a032b1adc75f7fa018dcfeff7fcdcc0a89014e3fe69f44534f538b6f931aef5",
+      "url": "https://www.football-data.co.uk/mmz4281/1920/D1.csv",
+      "paired_odds": 306
+    },
+    {
+      "league": "D1",
+      "season": "2021",
+      "rows": 306,
+      "sha256": "48ec5d53d2452b6ebdbc07bd78a836d6a4686f99fc020439ee3292e685315e61",
+      "url": "https://www.football-data.co.uk/mmz4281/2021/D1.csv",
+      "paired_odds": 306
+    },
+    {
+      "league": "D1",
+      "season": "2122",
+      "rows": 306,
+      "sha256": "034d0e1296e944dddf25e3c91b85ef5bd1ad25661b89d73878f5c73bfea4b9fc",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/D1.csv",
+      "paired_odds": 306
+    },
+    {
+      "league": "D1",
+      "season": "2223",
+      "rows": 306,
+      "sha256": "b716517b25033ce8e0243e967aa961876425a4c41e97c8aa8fa59f2aca061341",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/D1.csv",
+      "paired_odds": 306
+    },
+    {
+      "league": "D1",
+      "season": "2324",
+      "rows": 306,
+      "sha256": "1de8bc12a133dbbf71bc6ffda62082642f087f61b1b7c15ae9f2d320876fb07e",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/D1.csv",
+      "paired_odds": 306
+    },
+    {
+      "league": "D1",
+      "season": "2425",
+      "rows": 306,
+      "sha256": "a295c58033cfe6393cbbc28f7db85671839b960c5f1153fd3678e20ad2adb92e",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/D1.csv",
+      "paired_odds": 306
+    },
+    {
+      "league": "F1",
+      "season": "1718",
+      "rows": 380,
+      "sha256": "95997fd3c3e13be3101b216fe9b26a9ce6715ac6b76b115e44926c12b90977e6",
+      "url": "https://www.football-data.co.uk/mmz4281/1718/F1.csv",
+      "paired_odds": 377
+    },
+    {
+      "league": "F1",
+      "season": "1819",
+      "rows": 380,
+      "sha256": "31559a4d8b52eff6f78e13a9b33d7b844e4f41d823dd1cf5c1aaa61c51eaaf9c",
+      "url": "https://www.football-data.co.uk/mmz4281/1819/F1.csv",
+      "paired_odds": 379
+    },
+    {
+      "league": "F1",
+      "season": "1920",
+      "rows": 279,
+      "sha256": "bda566f6aea24bc2f08cceac8f7d6c81d7f9c64cfda9fdae7eb9be2b84dddd2a",
+      "url": "https://www.football-data.co.uk/mmz4281/1920/F1.csv",
+      "paired_odds": 279
+    },
+    {
+      "league": "F1",
+      "season": "2021",
+      "rows": 380,
+      "sha256": "124560ab39a1c256eb6ee5ad2dd1eed250c9780d0cbb34525d9abee41fbf7f70",
+      "url": "https://www.football-data.co.uk/mmz4281/2021/F1.csv",
+      "paired_odds": 377
+    },
+    {
+      "league": "F1",
+      "season": "2122",
+      "rows": 380,
+      "sha256": "9e9eaefb8704264f8d55a718a119d940de4af7d7b4217ac4097b957406e16213",
+      "url": "https://www.football-data.co.uk/mmz4281/2122/F1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "F1",
+      "season": "2223",
+      "rows": 380,
+      "sha256": "18ea07d922e8b6360b81189637efd5aaf44779765db856bff208d5b1acf69b2f",
+      "url": "https://www.football-data.co.uk/mmz4281/2223/F1.csv",
+      "paired_odds": 380
+    },
+    {
+      "league": "F1",
+      "season": "2324",
+      "rows": 306,
+      "sha256": "ca0a4bf51d5b1ccfd0e1558ea41de6bb829df6c96c759888a87248d296d5adb7",
+      "url": "https://www.football-data.co.uk/mmz4281/2324/F1.csv",
+      "paired_odds": 306
+    },
+    {
+      "league": "F1",
+      "season": "2425",
+      "rows": 306,
+      "sha256": "fe6ae6a0c30d05f0ac88e0fc4a31452c7203e2b444703dfa941e22f38f20ab63",
+      "url": "https://www.football-data.co.uk/mmz4281/2425/F1.csv",
+      "paired_odds": 306
+    }
+  ],
+  "development_trials": [
+    {
+      "weight": 0.5,
+      "leagues": {
+        "E0": {
+          "market": "1X2",
+          "bets": 103,
+          "turnover_cop": 59600.0,
+          "profit_cop": 2439.0,
+          "roi": 0.04092281879194631,
+          "yield": 0.04092281879194631,
+          "max_drawdown": 0.1619968006332767,
+          "clv": -0.03961871103519204,
+          "clv_n": 103,
+          "ci": {
+            "roi": [
+              -0.25599691071265684,
+              0.33560975827224115
+            ],
+            "clv": [
+              -0.05783924614893166,
+              -0.01990813439865201
+            ],
+            "weeks": 52
+          },
+          "metrics": {
+            "n": 1099,
+            "log_loss": 0.9592494398617343,
+            "brier": 0.5659199068576856,
+            "ece": 0.02188522996128758,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 247,
+                "predicted": 0.06710450918925825,
+                "observed": 0.11740890688259109
+              },
+              {
+                "bin": 1,
+                "n": 549,
+                "predicted": 0.15484367264375354,
+                "observed": 0.1384335154826958
+              },
+              {
+                "bin": 2,
+                "n": 1149,
+                "predicted": 0.2532656257440431,
+                "observed": 0.27067014795474326
+              },
+              {
+                "bin": 3,
+                "n": 386,
+                "predicted": 0.3456564904348582,
+                "observed": 0.344559585492228
+              },
+              {
+                "bin": 4,
+                "n": 317,
+                "predicted": 0.44863284852875696,
+                "observed": 0.41324921135646686
+              },
+              {
+                "bin": 5,
+                "n": 250,
+                "predicted": 0.5472122668891384,
+                "observed": 0.516
+              },
+              {
+                "bin": 6,
+                "n": 153,
+                "predicted": 0.649314906269053,
+                "observed": 0.673202614379085
+              },
+              {
+                "bin": 7,
+                "n": 142,
+                "predicted": 0.7447603610024622,
+                "observed": 0.7183098591549296
+              },
+              {
+                "bin": 8,
+                "n": 88,
+                "predicted": 0.8428741353465754,
+                "observed": 0.8068181818181818
+              },
+              {
+                "bin": 9,
+                "n": 16,
+                "predicted": 0.9185403201973614,
+                "observed": 0.875
+              }
+            ]
+          }
+        },
+        "SP1": {
+          "market": "1X2",
+          "bets": 86,
+          "turnover_cop": 48900.0,
+          "profit_cop": -11229.0,
+          "roi": -0.2296319018404908,
+          "yield": -0.2296319018404908,
+          "max_drawdown": 0.24891514916698954,
+          "clv": -0.051251383747330966,
+          "clv_n": 86,
+          "ci": {
+            "roi": [
+              -0.589188051814461,
+              0.1597593553404371
+            ],
+            "clv": [
+              -0.08228606122594462,
+              -0.022212443988856266
+            ],
+            "weeks": 52
+          },
+          "metrics": {
+            "n": 1094,
+            "log_loss": 0.989240847439772,
+            "brier": 0.5898612723696889,
+            "ece": 0.02667226294931508,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 132,
+                "predicted": 0.07191516581004373,
+                "observed": 0.11363636363636363
+              },
+              {
+                "bin": 1,
+                "n": 439,
+                "predicted": 0.15769302612954794,
+                "observed": 0.13211845102505695
+              },
+              {
+                "bin": 2,
+                "n": 1237,
+                "predicted": 0.2559753877657277,
+                "observed": 0.27324171382376716
+              },
+              {
+                "bin": 3,
+                "n": 583,
+                "predicted": 0.34326192490230706,
+                "observed": 0.3276157804459691
+              },
+              {
+                "bin": 4,
+                "n": 352,
+                "predicted": 0.4482514518508076,
+                "observed": 0.4630681818181818
+              },
+              {
+                "bin": 5,
+                "n": 255,
+                "predicted": 0.546732861466635,
+                "observed": 0.47843137254901963
+              },
+              {
+                "bin": 6,
+                "n": 155,
+                "predicted": 0.6471738638423142,
+                "observed": 0.7225806451612903
+              },
+              {
+                "bin": 7,
+                "n": 84,
+                "predicted": 0.746261757620108,
+                "observed": 0.7261904761904762
+              },
+              {
+                "bin": 8,
+                "n": 44,
+                "predicted": 0.8503457636874863,
+                "observed": 0.7727272727272727
+              },
+              {
+                "bin": 9,
+                "n": 1,
+                "predicted": 0.9021618945790848,
+                "observed": 0.0
+              }
+            ]
+          }
+        },
+        "I1": {
+          "market": "1X2",
+          "bets": 85,
+          "turnover_cop": 48200.0,
+          "profit_cop": -7682.0,
+          "roi": -0.15937759336099586,
+          "yield": -0.15937759336099586,
+          "max_drawdown": 0.1746053507775471,
+          "clv": -0.05984902496042405,
+          "clv_n": 85,
+          "ci": {
+            "roi": [
+              -0.5127087378266765,
+              0.20144163417270142
+            ],
+            "clv": [
+              -0.08414020577459752,
+              -0.0371218874715383
+            ],
+            "weeks": 52
+          },
+          "metrics": {
+            "n": 1097,
+            "log_loss": 0.9569320497095698,
+            "brier": 0.5666584315465941,
+            "ece": 0.01033495281654388,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 191,
+                "predicted": 0.07101673649096762,
+                "observed": 0.07853403141361257
+              },
+              {
+                "bin": 1,
+                "n": 609,
+                "predicted": 0.15550352400020512,
+                "observed": 0.1625615763546798
+              },
+              {
+                "bin": 2,
+                "n": 1154,
+                "predicted": 0.2515375450710434,
+                "observed": 0.2608318890814558
+              },
+              {
+                "bin": 3,
+                "n": 378,
+                "predicted": 0.34917286883374726,
+                "observed": 0.3306878306878307
+              },
+              {
+                "bin": 4,
+                "n": 293,
+                "predicted": 0.44926329555176847,
+                "observed": 0.447098976109215
+              },
+              {
+                "bin": 5,
+                "n": 258,
+                "predicted": 0.5493426971011117,
+                "observed": 0.5503875968992248
+              },
+              {
+                "bin": 6,
+                "n": 187,
+                "predicted": 0.6495241417035951,
+                "observed": 0.6310160427807486
+              },
+              {
+                "bin": 7,
+                "n": 152,
+                "predicted": 0.7479127954200074,
+                "observed": 0.7302631578947368
+              },
+              {
+                "bin": 8,
+                "n": 66,
+                "predicted": 0.836983567293711,
+                "observed": 0.7878787878787878
+              },
+              {
+                "bin": 9,
+                "n": 3,
+                "predicted": 0.9077498301354688,
+                "observed": 1.0
+              }
+            ]
+          }
+        },
+        "D1": {
+          "market": "1X2",
+          "bets": 46,
+          "turnover_cop": 24500.0,
+          "profit_cop": 1740.0,
+          "roi": 0.07102040816326531,
+          "yield": 0.07102040816326531,
+          "max_drawdown": 0.10141070002661698,
+          "clv": -0.06978002298665492,
+          "clv_n": 46,
+          "ci": {
+            "roi": [
+              -0.4246275698087214,
+              0.6020733539765323
+            ],
+            "clv": [
+              -0.09910090739646592,
+              -0.038136229748409876
+            ],
+            "weeks": 34
+          },
+          "metrics": {
+            "n": 881,
+            "log_loss": 0.9865835089802082,
+            "brier": 0.5867030635451047,
+            "ece": 0.02116446471353321,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 132,
+                "predicted": 0.06857092326022496,
+                "observed": 0.11363636363636363
+              },
+              {
+                "bin": 1,
+                "n": 435,
+                "predicted": 0.1583907341879174,
+                "observed": 0.1793103448275862
+              },
+              {
+                "bin": 2,
+                "n": 965,
+                "predicted": 0.2467596133029006,
+                "observed": 0.25699481865284973
+              },
+              {
+                "bin": 3,
+                "n": 327,
+                "predicted": 0.3480888789246384,
+                "observed": 0.3516819571865443
+              },
+              {
+                "bin": 4,
+                "n": 275,
+                "predicted": 0.4471566383431557,
+                "observed": 0.38545454545454544
+              },
+              {
+                "bin": 5,
+                "n": 213,
+                "predicted": 0.5470279796299672,
+                "observed": 0.5539906103286385
+              },
+              {
+                "bin": 6,
+                "n": 150,
+                "predicted": 0.6427299659148084,
+                "observed": 0.62
+              },
+              {
+                "bin": 7,
+                "n": 89,
+                "predicted": 0.7484806599116094,
+                "observed": 0.7528089887640449
+              },
+              {
+                "bin": 8,
+                "n": 48,
+                "predicted": 0.8412124170848297,
+                "observed": 0.6875
+              },
+              {
+                "bin": 9,
+                "n": 9,
+                "predicted": 0.9125637408081383,
+                "observed": 0.8888888888888888
+              }
+            ]
+          }
+        },
+        "F1": {
+          "market": "1X2",
+          "bets": 102,
+          "turnover_cop": 62000.0,
+          "profit_cop": -10935.0,
+          "roi": -0.17637096774193547,
+          "yield": -0.17637096774193547,
+          "max_drawdown": 0.353017585931255,
+          "clv": -0.050625732738797516,
+          "clv_n": 102,
+          "ci": {
+            "roi": [
+              -0.48365994904800214,
+              0.19429061699792763
+            ],
+            "clv": [
+              -0.07151439118079278,
+              -0.030395628426678308
+            ],
+            "weeks": 53
+          },
+          "metrics": {
+            "n": 1005,
+            "log_loss": 1.0047534540130807,
+            "brier": 0.6003569153988692,
+            "ece": 0.013750436981111737,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 125,
+                "predicted": 0.06739444883317094,
+                "observed": 0.104
+              },
+              {
+                "bin": 1,
+                "n": 370,
+                "predicted": 0.15826218995421004,
+                "observed": 0.16216216216216217
+              },
+              {
+                "bin": 2,
+                "n": 1192,
+                "predicted": 0.25853281348178825,
+                "observed": 0.2684563758389262
+              },
+              {
+                "bin": 3,
+                "n": 493,
+                "predicted": 0.3423598654910425,
+                "observed": 0.34685598377281945
+              },
+              {
+                "bin": 4,
+                "n": 376,
+                "predicted": 0.4479237260786679,
+                "observed": 0.43617021276595747
+              },
+              {
+                "bin": 5,
+                "n": 229,
+                "predicted": 0.5486715190832849,
+                "observed": 0.5065502183406113
+              },
+              {
+                "bin": 6,
+                "n": 105,
+                "predicted": 0.6446158891116712,
+                "observed": 0.638095238095238
+              },
+              {
+                "bin": 7,
+                "n": 70,
+                "predicted": 0.7456476137780133,
+                "observed": 0.6857142857142857
+              },
+              {
+                "bin": 8,
+                "n": 47,
+                "predicted": 0.8464613521742154,
+                "observed": 0.8085106382978723
+              },
+              {
+                "bin": 9,
+                "n": 8,
+                "predicted": 0.9169215632992991,
+                "observed": 1.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "weight": 0.25,
+      "leagues": {
+        "E0": {
+          "market": "1X2",
+          "bets": 62,
+          "turnover_cop": 39700.0,
+          "profit_cop": 7309.0,
+          "roi": 0.1841057934508816,
+          "yield": 0.1841057934508816,
+          "max_drawdown": 0.11250317877426465,
+          "clv": -0.0634050103501633,
+          "clv_n": 62,
+          "ci": {
+            "roi": [
+              -0.26625876477455124,
+              0.6275811725630694
+            ],
+            "clv": [
+              -0.09305037593313378,
+              -0.03602307043791696
+            ],
+            "weeks": 47
+          },
+          "metrics": {
+            "n": 1099,
+            "log_loss": 0.9567299179243125,
+            "brier": 0.5645066553414131,
+            "ece": 0.022975459050886618,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 203,
+                "predicted": 0.06924236812933149,
+                "observed": 0.12315270935960591
+              },
+              {
+                "bin": 1,
+                "n": 537,
+                "predicted": 0.15381270495003907,
+                "observed": 0.12849162011173185
+              },
+              {
+                "bin": 2,
+                "n": 1187,
+                "predicted": 0.255149607210239,
+                "observed": 0.2687447346251053
+              },
+              {
+                "bin": 3,
+                "n": 423,
+                "predicted": 0.34497716784772636,
+                "observed": 0.3333333333333333
+              },
+              {
+                "bin": 4,
+                "n": 327,
+                "predicted": 0.4477253556996566,
+                "observed": 0.42201834862385323
+              },
+              {
+                "bin": 5,
+                "n": 232,
+                "predicted": 0.5467577694165083,
+                "observed": 0.5258620689655172
+              },
+              {
+                "bin": 6,
+                "n": 173,
+                "predicted": 0.6469496000525133,
+                "observed": 0.6936416184971098
+              },
+              {
+                "bin": 7,
+                "n": 137,
+                "predicted": 0.7452429625489764,
+                "observed": 0.7007299270072993
+              },
+              {
+                "bin": 8,
+                "n": 72,
+                "predicted": 0.8442775332754847,
+                "observed": 0.875
+              },
+              {
+                "bin": 9,
+                "n": 6,
+                "predicted": 0.9159846768142897,
+                "observed": 1.0
+              }
+            ]
+          }
+        },
+        "SP1": {
+          "market": "1X2",
+          "bets": 60,
+          "turnover_cop": 36300.0,
+          "profit_cop": -8229.0,
+          "roi": -0.22669421487603306,
+          "yield": -0.22669421487603306,
+          "max_drawdown": 0.18909626719056974,
+          "clv": -0.032532949038013896,
+          "clv_n": 60,
+          "ci": {
+            "roi": [
+              -0.6476357110507245,
+              0.22677683106594648
+            ],
+            "clv": [
+              -0.0658980541516517,
+              0.00013954106766413815
+            ],
+            "weeks": 42
+          },
+          "metrics": {
+            "n": 1094,
+            "log_loss": 0.9857262676366564,
+            "brier": 0.5872014633713061,
+            "ece": 0.02839396731049627,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 114,
+                "predicted": 0.07342989740511235,
+                "observed": 0.09649122807017543
+              },
+              {
+                "bin": 1,
+                "n": 436,
+                "predicted": 0.1570752076125111,
+                "observed": 0.13302752293577982
+              },
+              {
+                "bin": 2,
+                "n": 1237,
+                "predicted": 0.2579728236079863,
+                "observed": 0.27324171382376716
+              },
+              {
+                "bin": 3,
+                "n": 614,
+                "predicted": 0.3408679040161796,
+                "observed": 0.3127035830618892
+              },
+              {
+                "bin": 4,
+                "n": 351,
+                "predicted": 0.4460219952739835,
+                "observed": 0.4843304843304843
+              },
+              {
+                "bin": 5,
+                "n": 259,
+                "predicted": 0.5463282824431132,
+                "observed": 0.4826254826254826
+              },
+              {
+                "bin": 6,
+                "n": 162,
+                "predicted": 0.6504221493521333,
+                "observed": 0.7222222222222222
+              },
+              {
+                "bin": 7,
+                "n": 71,
+                "predicted": 0.7502381661547621,
+                "observed": 0.7464788732394366
+              },
+              {
+                "bin": 8,
+                "n": 37,
+                "predicted": 0.8418923074249139,
+                "observed": 0.8108108108108109
+              },
+              {
+                "bin": 9,
+                "n": 1,
+                "predicted": 0.9008664470590693,
+                "observed": 0.0
+              }
+            ]
+          }
+        },
+        "I1": {
+          "market": "1X2",
+          "bets": 54,
+          "turnover_cop": 35400.0,
+          "profit_cop": -6855.0,
+          "roi": -0.19364406779661017,
+          "yield": -0.19364406779661017,
+          "max_drawdown": 0.1941643059490085,
+          "clv": -0.0379979180418188,
+          "clv_n": 54,
+          "ci": {
+            "roi": [
+              -0.5881760667903525,
+              0.2571840773256314
+            ],
+            "clv": [
+              -0.08334112293347125,
+              0.008791375496531645
+            ],
+            "weeks": 43
+          },
+          "metrics": {
+            "n": 1097,
+            "log_loss": 0.9505178478874076,
+            "brier": 0.5622203240303627,
+            "ece": 0.01204204916747348,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 154,
+                "predicted": 0.07402728778886482,
+                "observed": 0.08441558441558442
+              },
+              {
+                "bin": 1,
+                "n": 589,
+                "predicted": 0.1568833543867201,
+                "observed": 0.1494057724957555
+              },
+              {
+                "bin": 2,
+                "n": 1175,
+                "predicted": 0.2538296669274954,
+                "observed": 0.2561702127659575
+              },
+              {
+                "bin": 3,
+                "n": 437,
+                "predicted": 0.34671701471824007,
+                "observed": 0.32036613272311215
+              },
+              {
+                "bin": 4,
+                "n": 306,
+                "predicted": 0.4475025496003515,
+                "observed": 0.46405228758169936
+              },
+              {
+                "bin": 5,
+                "n": 247,
+                "predicted": 0.5511314600758813,
+                "observed": 0.5546558704453441
+              },
+              {
+                "bin": 6,
+                "n": 200,
+                "predicted": 0.6482054373907886,
+                "observed": 0.675
+              },
+              {
+                "bin": 7,
+                "n": 135,
+                "predicted": 0.7468771025260899,
+                "observed": 0.7777777777777778
+              },
+              {
+                "bin": 8,
+                "n": 48,
+                "predicted": 0.8311575154047612,
+                "observed": 0.75
+              }
+            ]
+          }
+        },
+        "D1": {
+          "market": "1X2",
+          "bets": 32,
+          "turnover_cop": 20800.0,
+          "profit_cop": 4330.0,
+          "roi": 0.20817307692307693,
+          "yield": 0.20817307692307693,
+          "max_drawdown": 0.08156537908883442,
+          "clv": -0.09261313911852412,
+          "clv_n": 32,
+          "ci": {
+            "roi": [
+              -0.38531797305227045,
+              0.8712264542461253
+            ],
+            "clv": [
+              -0.12884477007666367,
+              -0.053531333697868395
+            ],
+            "weeks": 28
+          },
+          "metrics": {
+            "n": 881,
+            "log_loss": 0.9794264656135644,
+            "brier": 0.5819602572028564,
+            "ece": 0.023024493187430904,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 117,
+                "predicted": 0.07112740582375454,
+                "observed": 0.11965811965811966
+              },
+              {
+                "bin": 1,
+                "n": 424,
+                "predicted": 0.15814346965709872,
+                "observed": 0.15330188679245282
+              },
+              {
+                "bin": 2,
+                "n": 988,
+                "predicted": 0.2497128276443031,
+                "observed": 0.25708502024291496
+              },
+              {
+                "bin": 3,
+                "n": 343,
+                "predicted": 0.3480491247797827,
+                "observed": 0.37026239067055394
+              },
+              {
+                "bin": 4,
+                "n": 272,
+                "predicted": 0.444137128244539,
+                "observed": 0.3786764705882353
+              },
+              {
+                "bin": 5,
+                "n": 218,
+                "predicted": 0.5465462539294957,
+                "observed": 0.5688073394495413
+              },
+              {
+                "bin": 6,
+                "n": 146,
+                "predicted": 0.6441441098944771,
+                "observed": 0.6164383561643836
+              },
+              {
+                "bin": 7,
+                "n": 86,
+                "predicted": 0.7463306396753855,
+                "observed": 0.8023255813953488
+              },
+              {
+                "bin": 8,
+                "n": 47,
+                "predicted": 0.8409297379887622,
+                "observed": 0.7021276595744681
+              },
+              {
+                "bin": 9,
+                "n": 2,
+                "predicted": 0.9112919453403079,
+                "observed": 1.0
+              }
+            ]
+          }
+        },
+        "F1": {
+          "market": "1X2",
+          "bets": 57,
+          "turnover_cop": 37400.0,
+          "profit_cop": -1480.0,
+          "roi": -0.039572192513368985,
+          "yield": -0.039572192513368985,
+          "max_drawdown": 0.1541,
+          "clv": -0.04329197893339658,
+          "clv_n": 57,
+          "ci": {
+            "roi": [
+              -0.5485240434111186,
+              0.5418113377007607
+            ],
+            "clv": [
+              -0.07191150593317001,
+              -0.00858362582150725
+            ],
+            "weeks": 44
+          },
+          "metrics": {
+            "n": 1005,
+            "log_loss": 0.9979510905059572,
+            "brier": 0.5957348734016673,
+            "ece": 0.014942606470161712,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 106,
+                "predicted": 0.07086247033295641,
+                "observed": 0.10377358490566038
+              },
+              {
+                "bin": 1,
+                "n": 364,
+                "predicted": 0.1585006351588006,
+                "observed": 0.1510989010989011
+              },
+              {
+                "bin": 2,
+                "n": 1164,
+                "predicted": 0.2602850132983983,
+                "observed": 0.2620274914089347
+              },
+              {
+                "bin": 3,
+                "n": 564,
+                "predicted": 0.3388417655358169,
+                "observed": 0.3404255319148936
+              },
+              {
+                "bin": 4,
+                "n": 370,
+                "predicted": 0.44460354745953207,
+                "observed": 0.46756756756756757
+              },
+              {
+                "bin": 5,
+                "n": 231,
+                "predicted": 0.545487395975753,
+                "observed": 0.47619047619047616
+              },
+              {
+                "bin": 6,
+                "n": 102,
+                "predicted": 0.6454410903917599,
+                "observed": 0.7156862745098039
+              },
+              {
+                "bin": 7,
+                "n": 72,
+                "predicted": 0.7452396052291239,
+                "observed": 0.7222222222222222
+              },
+              {
+                "bin": 8,
+                "n": 37,
+                "predicted": 0.8423488651099856,
+                "observed": 0.7837837837837838
+              },
+              {
+                "bin": 9,
+                "n": 5,
+                "predicted": 0.9091567738830184,
+                "observed": 1.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "weight": 0.1,
+      "leagues": {
+        "E0": {
+          "market": "1X2",
+          "bets": 2,
+          "turnover_cop": 1200.0,
+          "profit_cop": -1200.0,
+          "roi": -1.0,
+          "yield": -1.0,
+          "max_drawdown": 0.024,
+          "clv": 0.04486169231623799,
+          "clv_n": 2,
+          "ci": {
+            "roi": [
+              -1.0,
+              -1.0
+            ],
+            "clv": [
+              -0.031836758652569075,
+              0.12156014328504505
+            ],
+            "weeks": 2
+          },
+          "metrics": {
+            "n": 1099,
+            "log_loss": 0.9568486902735829,
+            "brier": 0.5646693789708873,
+            "ece": 0.018593997107549616,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 186,
+                "predicted": 0.07101803039429304,
+                "observed": 0.11827956989247312
+              },
+              {
+                "bin": 1,
+                "n": 536,
+                "predicted": 0.15439943408674808,
+                "observed": 0.13805970149253732
+              },
+              {
+                "bin": 2,
+                "n": 1184,
+                "predicted": 0.25658201921116397,
+                "observed": 0.2652027027027027
+              },
+              {
+                "bin": 3,
+                "n": 461,
+                "predicted": 0.3440128041050776,
+                "observed": 0.3318872017353579
+              },
+              {
+                "bin": 4,
+                "n": 324,
+                "predicted": 0.4477872695014363,
+                "observed": 0.4104938271604938
+              },
+              {
+                "bin": 5,
+                "n": 228,
+                "predicted": 0.5475813687672016,
+                "observed": 0.543859649122807
+              },
+              {
+                "bin": 6,
+                "n": 184,
+                "predicted": 0.6477404276939843,
+                "observed": 0.7010869565217391
+              },
+              {
+                "bin": 7,
+                "n": 129,
+                "predicted": 0.7470742439648872,
+                "observed": 0.7209302325581395
+              },
+              {
+                "bin": 8,
+                "n": 60,
+                "predicted": 0.84375120722087,
+                "observed": 0.8666666666666667
+              },
+              {
+                "bin": 9,
+                "n": 5,
+                "predicted": 0.9072040479804967,
+                "observed": 1.0
+              }
+            ]
+          }
+        },
+        "SP1": {
+          "market": "1X2",
+          "bets": 5,
+          "turnover_cop": 2500.0,
+          "profit_cop": 850.0,
+          "roi": 0.34,
+          "yield": 0.34,
+          "max_drawdown": 0.02,
+          "clv": -0.12401047353795999,
+          "clv_n": 5,
+          "ci": {
+            "roi": [
+              -1.0,
+              2.38
+            ],
+            "clv": [
+              -0.2635347551901318,
+              -0.020449494023167824
+            ],
+            "weeks": 5
+          },
+          "metrics": {
+            "n": 1094,
+            "log_loss": 0.9849192674289555,
+            "brier": 0.5865527440204993,
+            "ece": 0.020535109423757823,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 109,
+                "predicted": 0.07463473156575291,
+                "observed": 0.09174311926605505
+              },
+              {
+                "bin": 1,
+                "n": 437,
+                "predicted": 0.156841047478324,
+                "observed": 0.14416475972540047
+              },
+              {
+                "bin": 2,
+                "n": 1206,
+                "predicted": 0.25833743547497884,
+                "observed": 0.26616915422885573
+              },
+              {
+                "bin": 3,
+                "n": 657,
+                "predicted": 0.3386566689377041,
+                "observed": 0.3135464231354642
+              },
+              {
+                "bin": 4,
+                "n": 358,
+                "predicted": 0.4473695031703808,
+                "observed": 0.4720670391061452
+              },
+              {
+                "bin": 5,
+                "n": 247,
+                "predicted": 0.5484715598421233,
+                "observed": 0.5141700404858299
+              },
+              {
+                "bin": 6,
+                "n": 159,
+                "predicted": 0.6479741979932794,
+                "observed": 0.7232704402515723
+              },
+              {
+                "bin": 7,
+                "n": 73,
+                "predicted": 0.7455557930985499,
+                "observed": 0.7671232876712328
+              },
+              {
+                "bin": 8,
+                "n": 35,
+                "predicted": 0.8368165961353125,
+                "observed": 0.7714285714285715
+              },
+              {
+                "bin": 9,
+                "n": 1,
+                "predicted": 0.9000891785470599,
+                "observed": 0.0
+              }
+            ]
+          }
+        },
+        "I1": {
+          "market": "1X2",
+          "bets": 3,
+          "turnover_cop": 1500.0,
+          "profit_cop": 50.0,
+          "roi": 0.03333333333333333,
+          "yield": 0.03333333333333333,
+          "max_drawdown": 0.019588638589618023,
+          "clv": -0.0693128800208559,
+          "clv_n": 3,
+          "ci": {
+            "roi": [
+              -1.0,
+              2.1
+            ],
+            "clv": [
+              -0.11156405687479531,
+              -0.04350354160059189
+            ],
+            "weeks": 3
+          },
+          "metrics": {
+            "n": 1097,
+            "log_loss": 0.9481449887017768,
+            "brier": 0.5605263073309251,
+            "ece": 0.01436367400861046,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 135,
+                "predicted": 0.07507366821677336,
+                "observed": 0.08888888888888889
+              },
+              {
+                "bin": 1,
+                "n": 569,
+                "predicted": 0.15692561170308875,
+                "observed": 0.15289982425307558
+              },
+              {
+                "bin": 2,
+                "n": 1195,
+                "predicted": 0.2549494240680974,
+                "observed": 0.2410041841004184
+              },
+              {
+                "bin": 3,
+                "n": 473,
+                "predicted": 0.34598918378370597,
+                "observed": 0.34249471458773784
+              },
+              {
+                "bin": 4,
+                "n": 310,
+                "predicted": 0.4475519348223165,
+                "observed": 0.45806451612903226
+              },
+              {
+                "bin": 5,
+                "n": 245,
+                "predicted": 0.5528331124617731,
+                "observed": 0.5877551020408164
+              },
+              {
+                "bin": 6,
+                "n": 194,
+                "predicted": 0.6472848269018079,
+                "observed": 0.6649484536082474
+              },
+              {
+                "bin": 7,
+                "n": 135,
+                "predicted": 0.7442308180930655,
+                "observed": 0.7925925925925926
+              },
+              {
+                "bin": 8,
+                "n": 35,
+                "predicted": 0.8293516237440484,
+                "observed": 0.7428571428571429
+              }
+            ]
+          }
+        },
+        "D1": {
+          "market": "1X2",
+          "bets": 2,
+          "turnover_cop": 1000.0,
+          "profit_cop": 1750.0,
+          "roi": 1.75,
+          "yield": 1.75,
+          "max_drawdown": 0,
+          "clv": -0.10792746026826316,
+          "clv_n": 2,
+          "ci": {
+            "roi": [
+              1.7,
+              1.8
+            ],
+            "clv": [
+              -0.13417683834474547,
+              -0.08167808219178085
+            ],
+            "weeks": 2
+          },
+          "metrics": {
+            "n": 881,
+            "log_loss": 0.9763258346669713,
+            "brier": 0.5798443850842011,
+            "ece": 0.021071016268615753,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 109,
+                "predicted": 0.07186255261912478,
+                "observed": 0.11926605504587157
+              },
+              {
+                "bin": 1,
+                "n": 422,
+                "predicted": 0.1579538557129093,
+                "observed": 0.14691943127962084
+              },
+              {
+                "bin": 2,
+                "n": 989,
+                "predicted": 0.25122941950199384,
+                "observed": 0.25884732052578363
+              },
+              {
+                "bin": 3,
+                "n": 365,
+                "predicted": 0.34762387564212494,
+                "observed": 0.3589041095890411
+              },
+              {
+                "bin": 4,
+                "n": 263,
+                "predicted": 0.44347220078696387,
+                "observed": 0.38783269961977185
+              },
+              {
+                "bin": 5,
+                "n": 226,
+                "predicted": 0.5467187818903076,
+                "observed": 0.5663716814159292
+              },
+              {
+                "bin": 6,
+                "n": 138,
+                "predicted": 0.6461888997946489,
+                "observed": 0.6304347826086957
+              },
+              {
+                "bin": 7,
+                "n": 93,
+                "predicted": 0.7484945828647699,
+                "observed": 0.8172043010752689
+              },
+              {
+                "bin": 8,
+                "n": 36,
+                "predicted": 0.8439323308193042,
+                "observed": 0.6666666666666666
+              },
+              {
+                "bin": 9,
+                "n": 2,
+                "predicted": 0.9022911775295375,
+                "observed": 1.0
+              }
+            ]
+          }
+        },
+        "F1": {
+          "market": "1X2",
+          "bets": 6,
+          "turnover_cop": 3000.0,
+          "profit_cop": -1250.0,
+          "roi": -0.4166666666666667,
+          "yield": -0.4166666666666667,
+          "max_drawdown": 0.03,
+          "clv": 0.045586020949557125,
+          "clv_n": 6,
+          "ci": {
+            "roi": [
+              -1.0,
+              1.3333333333333333
+            ],
+            "clv": [
+              -0.04115240823315969,
+              0.14045735988162614
+            ],
+            "weeks": 6
+          },
+          "metrics": {
+            "n": 1005,
+            "log_loss": 0.9953275464779845,
+            "brier": 0.5938815275716834,
+            "ece": 0.01780243094064023,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 94,
+                "predicted": 0.07172967037090608,
+                "observed": 0.11702127659574468
+              },
+              {
+                "bin": 1,
+                "n": 366,
+                "predicted": 0.15813249328943896,
+                "observed": 0.13934426229508196
+              },
+              {
+                "bin": 2,
+                "n": 1130,
+                "predicted": 0.2607873251432501,
+                "observed": 0.26194690265486725
+              },
+              {
+                "bin": 3,
+                "n": 629,
+                "predicted": 0.33739942945483586,
+                "observed": 0.34022257551669316
+              },
+              {
+                "bin": 4,
+                "n": 371,
+                "predicted": 0.4468213212992113,
+                "observed": 0.46630727762803237
+              },
+              {
+                "bin": 5,
+                "n": 213,
+                "predicted": 0.5463075371378602,
+                "observed": 0.47417840375586856
+              },
+              {
+                "bin": 6,
+                "n": 105,
+                "predicted": 0.6478186701957375,
+                "observed": 0.7619047619047619
+              },
+              {
+                "bin": 7,
+                "n": 70,
+                "predicted": 0.7431767017494268,
+                "observed": 0.6857142857142857
+              },
+              {
+                "bin": 8,
+                "n": 34,
+                "predicted": 0.8404352225369534,
+                "observed": 0.8235294117647058
+              },
+              {
+                "bin": 9,
+                "n": 3,
+                "predicted": 0.9048857435318368,
+                "observed": 1.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "weight": 0.0,
+      "leagues": {
+        "E0": {
+          "market": "1X2",
+          "bets": 0,
+          "turnover_cop": 0.0,
+          "profit_cop": 0.0,
+          "roi": null,
+          "yield": null,
+          "max_drawdown": 0,
+          "clv": null,
+          "clv_n": 0,
+          "ci": {
+            "roi": [
+              null,
+              null
+            ],
+            "clv": [
+              null,
+              null
+            ],
+            "weeks": 0
+          },
+          "metrics": {
+            "n": 1099,
+            "log_loss": 0.9575839118525622,
+            "brier": 0.5651989757818872,
+            "ece": 0.015834728319703156,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 172,
+                "predicted": 0.07115493394968839,
+                "observed": 0.11046511627906977
+              },
+              {
+                "bin": 1,
+                "n": 539,
+                "predicted": 0.1542332098002287,
+                "observed": 0.137291280148423
+              },
+              {
+                "bin": 2,
+                "n": 1171,
+                "predicted": 0.25709902291661985,
+                "observed": 0.26131511528608026
+              },
+              {
+                "bin": 3,
+                "n": 489,
+                "predicted": 0.341809429822299,
+                "observed": 0.3312883435582822
+              },
+              {
+                "bin": 4,
+                "n": 323,
+                "predicted": 0.4462211041363272,
+                "observed": 0.4179566563467492
+              },
+              {
+                "bin": 5,
+                "n": 239,
+                "predicted": 0.5486697427867256,
+                "observed": 0.5439330543933054
+              },
+              {
+                "bin": 6,
+                "n": 176,
+                "predicted": 0.6479470433655582,
+                "observed": 0.7215909090909091
+              },
+              {
+                "bin": 7,
+                "n": 127,
+                "predicted": 0.7446106551774965,
+                "observed": 0.7322834645669292
+              },
+              {
+                "bin": 8,
+                "n": 60,
+                "predicted": 0.8440687628777568,
+                "observed": 0.8666666666666667
+              },
+              {
+                "bin": 9,
+                "n": 1,
+                "predicted": 0.9120404852574497,
+                "observed": 1.0
+              }
+            ]
+          }
+        },
+        "SP1": {
+          "market": "1X2",
+          "bets": 0,
+          "turnover_cop": 0.0,
+          "profit_cop": 0.0,
+          "roi": null,
+          "yield": null,
+          "max_drawdown": 0,
+          "clv": null,
+          "clv_n": 0,
+          "ci": {
+            "roi": [
+              null,
+              null
+            ],
+            "clv": [
+              null,
+              null
+            ],
+            "weeks": 0
+          },
+          "metrics": {
+            "n": 1094,
+            "log_loss": 0.9849322234282952,
+            "brier": 0.586514916973388,
+            "ece": 0.013049021671342175,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 95,
+                "predicted": 0.07215479120961078,
+                "observed": 0.09473684210526316
+              },
+              {
+                "bin": 1,
+                "n": 454,
+                "predicted": 0.1552227355946538,
+                "observed": 0.14757709251101322
+              },
+              {
+                "bin": 2,
+                "n": 1169,
+                "predicted": 0.2582150397415747,
+                "observed": 0.2540633019674936
+              },
+              {
+                "bin": 3,
+                "n": 698,
+                "predicted": 0.33729659831518466,
+                "observed": 0.335243553008596
+              },
+              {
+                "bin": 4,
+                "n": 357,
+                "predicted": 0.44792022915017965,
+                "observed": 0.4677871148459384
+              },
+              {
+                "bin": 5,
+                "n": 239,
+                "predicted": 0.549093359784205,
+                "observed": 0.5188284518828452
+              },
+              {
+                "bin": 6,
+                "n": 165,
+                "predicted": 0.6474201725200021,
+                "observed": 0.7212121212121212
+              },
+              {
+                "bin": 7,
+                "n": 71,
+                "predicted": 0.7460149588985543,
+                "observed": 0.704225352112676
+              },
+              {
+                "bin": 8,
+                "n": 34,
+                "predicted": 0.8369276603111062,
+                "observed": 0.7941176470588235
+              }
+            ]
+          }
+        },
+        "I1": {
+          "market": "1X2",
+          "bets": 0,
+          "turnover_cop": 0.0,
+          "profit_cop": 0.0,
+          "roi": null,
+          "yield": null,
+          "max_drawdown": 0,
+          "clv": null,
+          "clv_n": 0,
+          "ci": {
+            "roi": [
+              null,
+              null
+            ],
+            "clv": [
+              null,
+              null
+            ],
+            "weeks": 0
+          },
+          "metrics": {
+            "n": 1097,
+            "log_loss": 0.9471491063357428,
+            "brier": 0.559800649452258,
+            "ece": 0.018182057653299197,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 129,
+                "predicted": 0.07664401222031775,
+                "observed": 0.09302325581395349
+              },
+              {
+                "bin": 1,
+                "n": 564,
+                "predicted": 0.15829629048986757,
+                "observed": 0.1524822695035461
+              },
+              {
+                "bin": 2,
+                "n": 1179,
+                "predicted": 0.2557828380132152,
+                "observed": 0.2408821034775233
+              },
+              {
+                "bin": 3,
+                "n": 510,
+                "predicted": 0.3440435641263736,
+                "observed": 0.33137254901960783
+              },
+              {
+                "bin": 4,
+                "n": 312,
+                "predicted": 0.4474707704319339,
+                "observed": 0.46153846153846156
+              },
+              {
+                "bin": 5,
+                "n": 234,
+                "predicted": 0.5510485009033033,
+                "observed": 0.5982905982905983
+              },
+              {
+                "bin": 6,
+                "n": 209,
+                "predicted": 0.6465624123159442,
+                "observed": 0.6698564593301436
+              },
+              {
+                "bin": 7,
+                "n": 123,
+                "predicted": 0.7439558763813539,
+                "observed": 0.8048780487804879
+              },
+              {
+                "bin": 8,
+                "n": 31,
+                "predicted": 0.8261059454899106,
+                "observed": 0.7419354838709677
+              }
+            ]
+          }
+        },
+        "D1": {
+          "market": "1X2",
+          "bets": 0,
+          "turnover_cop": 0.0,
+          "profit_cop": 0.0,
+          "roi": null,
+          "yield": null,
+          "max_drawdown": 0,
+          "clv": null,
+          "clv_n": 0,
+          "ci": {
+            "roi": [
+              null,
+              null
+            ],
+            "clv": [
+              null,
+              null
+            ],
+            "weeks": 0
+          },
+          "metrics": {
+            "n": 881,
+            "log_loss": 0.9747496774934742,
+            "brier": 0.5787378918745519,
+            "ece": 0.0202927592192163,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 109,
+                "predicted": 0.07322638519307156,
+                "observed": 0.11926605504587157
+              },
+              {
+                "bin": 1,
+                "n": 414,
+                "predicted": 0.15811902565446107,
+                "observed": 0.13526570048309178
+              },
+              {
+                "bin": 2,
+                "n": 996,
+                "predicted": 0.25237216949331653,
+                "observed": 0.26305220883534136
+              },
+              {
+                "bin": 3,
+                "n": 382,
+                "predicted": 0.3486102547259228,
+                "observed": 0.3507853403141361
+              },
+              {
+                "bin": 4,
+                "n": 255,
+                "predicted": 0.4463142784388803,
+                "observed": 0.40784313725490196
+              },
+              {
+                "bin": 5,
+                "n": 222,
+                "predicted": 0.5469388021045516,
+                "observed": 0.5675675675675675
+              },
+              {
+                "bin": 6,
+                "n": 138,
+                "predicted": 0.6474517178065056,
+                "observed": 0.6376811594202898
+              },
+              {
+                "bin": 7,
+                "n": 90,
+                "predicted": 0.7472136724211628,
+                "observed": 0.8111111111111111
+              },
+              {
+                "bin": 8,
+                "n": 37,
+                "predicted": 0.8431655845414928,
+                "observed": 0.6756756756756757
+              }
+            ]
+          }
+        },
+        "F1": {
+          "market": "1X2",
+          "bets": 2,
+          "turnover_cop": 1000.0,
+          "profit_cop": 750.0,
+          "roi": 0.75,
+          "yield": 0.75,
+          "max_drawdown": 0.00975609756097561,
+          "clv": 0.09461208846961744,
+          "clv_n": 2,
+          "ci": {
+            "roi": [
+              -1.0,
+              2.5
+            ],
+            "clv": [
+              0.012602067994249788,
+              0.1766221089449851
+            ],
+            "weeks": 2
+          },
+          "metrics": {
+            "n": 1005,
+            "log_loss": 0.9941718231906052,
+            "brier": 0.5930292467551672,
+            "ece": 0.018319104148800863,
+            "calibration": [
+              {
+                "bin": 0,
+                "n": 89,
+                "predicted": 0.07274406618633769,
+                "observed": 0.11235955056179775
+              },
+              {
+                "bin": 1,
+                "n": 375,
+                "predicted": 0.15889742005644047,
+                "observed": 0.13866666666666666
+              },
+              {
+                "bin": 2,
+                "n": 1094,
+                "predicted": 0.26143356696514325,
+                "observed": 0.25685557586837293
+              },
+              {
+                "bin": 3,
+                "n": 673,
+                "predicted": 0.3365305003279287,
+                "observed": 0.3447251114413076
+              },
+              {
+                "bin": 4,
+                "n": 369,
+                "predicted": 0.4473435148267324,
+                "observed": 0.4634146341463415
+              },
+              {
+                "bin": 5,
+                "n": 207,
+                "predicted": 0.5470910102949889,
+                "observed": 0.4830917874396135
+              },
+              {
+                "bin": 6,
+                "n": 104,
+                "predicted": 0.6495114747373752,
+                "observed": 0.7692307692307693
+              },
+              {
+                "bin": 7,
+                "n": 73,
+                "predicted": 0.7438717428539539,
+                "observed": 0.726027397260274
+              },
+              {
+                "bin": 8,
+                "n": 29,
+                "predicted": 0.8438178746166923,
+                "observed": 0.8275862068965517
+              },
+              {
+                "bin": 9,
+                "n": 2,
+                "predicted": 0.9028757703256831,
+                "observed": 1.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "leagues": {
+    "E0": {
+      "market": "1X2",
+      "bets": 121,
+      "turnover_cop": 76200.0,
+      "profit_cop": -11264.0,
+      "roi": -0.1478215223097113,
+      "yield": -0.1478215223097113,
+      "max_drawdown": 0.29761227448749245,
+      "clv": -0.06436549426440429,
+      "clv_n": 121,
+      "ci": {
+        "roi": [
+          -0.45389768932982255,
+          0.14889372179432067
+        ],
+        "clv": [
+          -0.08055151344563834,
+          -0.04809296264399453
+        ],
+        "weeks": 80
+      },
+      "metrics": {
+        "n": 1487,
+        "log_loss": 0.9509075852425751,
+        "brier": 0.5637153977102525,
+        "ece": 0.008614343328637345,
+        "calibration": [
+          {
+            "bin": 0,
+            "n": 238,
+            "predicted": 0.07045650015525946,
+            "observed": 0.0546218487394958
+          },
+          {
+            "bin": 1,
+            "n": 778,
+            "predicted": 0.15656863022022247,
+            "observed": 0.17095115681233933
+          },
+          {
+            "bin": 2,
+            "n": 1587,
+            "predicted": 0.25155468815974796,
+            "observed": 0.24889729048519219
+          },
+          {
+            "bin": 3,
+            "n": 577,
+            "predicted": 0.34921186676584776,
+            "observed": 0.3483535528596187
+          },
+          {
+            "bin": 4,
+            "n": 426,
+            "predicted": 0.4469574570184641,
+            "observed": 0.44366197183098594
+          },
+          {
+            "bin": 5,
+            "n": 348,
+            "predicted": 0.5515684219427117,
+            "observed": 0.5632183908045977
+          },
+          {
+            "bin": 6,
+            "n": 241,
+            "predicted": 0.6516978770209768,
+            "observed": 0.6265560165975104
+          },
+          {
+            "bin": 7,
+            "n": 168,
+            "predicted": 0.7456550206680866,
+            "observed": 0.7261904761904762
+          },
+          {
+            "bin": 8,
+            "n": 92,
+            "predicted": 0.8430022063169405,
+            "observed": 0.8804347826086957
+          },
+          {
+            "bin": 9,
+            "n": 6,
+            "predicted": 0.9122165128198545,
+            "observed": 1.0
+          }
+        ]
+      },
+      "eligible": false,
+      "reasons": [
+        "muestra 121 < 300",
+        "cierres insuficientes",
+        "ROI no positivo",
+        "IC ROI incluye cero o negativos",
+        "CLV no positivo",
+        "IC CLV incluye cero o negativos"
+      ],
+      "own_weight": 0.25,
+      "selection_basis": "development_log_loss"
+    },
+    "SP1": {
+      "market": "1X2",
+      "bets": 0,
+      "turnover_cop": 0.0,
+      "profit_cop": 0.0,
+      "roi": null,
+      "yield": null,
+      "max_drawdown": 0,
+      "clv": null,
+      "clv_n": 0,
+      "ci": {
+        "roi": [
+          null,
+          null
+        ],
+        "clv": [
+          null,
+          null
+        ],
+        "weeks": 0
+      },
+      "metrics": {
+        "n": 1505,
+        "log_loss": 0.9657643416825499,
+        "brier": 0.5736786597275976,
+        "ece": 0.015841322081338937,
+        "calibration": [
+          {
+            "bin": 0,
+            "n": 123,
+            "predicted": 0.07713933900621399,
+            "observed": 0.06504065040650407
+          },
+          {
+            "bin": 1,
+            "n": 657,
+            "predicted": 0.15731915934731677,
+            "observed": 0.136986301369863
+          },
+          {
+            "bin": 2,
+            "n": 1594,
+            "predicted": 0.2573897116325516,
+            "observed": 0.2465495608531995
+          },
+          {
+            "bin": 3,
+            "n": 936,
+            "predicted": 0.33669420206343753,
+            "observed": 0.3333333333333333
+          },
+          {
+            "bin": 4,
+            "n": 482,
+            "predicted": 0.44776651028320136,
+            "observed": 0.475103734439834
+          },
+          {
+            "bin": 5,
+            "n": 352,
+            "predicted": 0.5492215432304254,
+            "observed": 0.5681818181818182
+          },
+          {
+            "bin": 6,
+            "n": 216,
+            "predicted": 0.645682648686297,
+            "observed": 0.6898148148148148
+          },
+          {
+            "bin": 7,
+            "n": 117,
+            "predicted": 0.7403531804403793,
+            "observed": 0.7948717948717948
+          },
+          {
+            "bin": 8,
+            "n": 38,
+            "predicted": 0.8286838088422745,
+            "observed": 0.8157894736842105
+          }
+        ]
+      },
+      "eligible": false,
+      "reasons": [
+        "muestra 0 < 300",
+        "cierres insuficientes",
+        "menos de 30 semanas con apuestas",
+        "ROI no positivo",
+        "IC ROI incluye cero o negativos",
+        "CLV no positivo",
+        "IC CLV incluye cero o negativos"
+      ],
+      "own_weight": 0.1,
+      "selection_basis": "development_log_loss"
+    },
+    "I1": {
+      "market": "1X2",
+      "bets": 0,
+      "turnover_cop": 0.0,
+      "profit_cop": 0.0,
+      "roi": null,
+      "yield": null,
+      "max_drawdown": 0,
+      "clv": null,
+      "clv_n": 0,
+      "ci": {
+        "roi": [
+          null,
+          null
+        ],
+        "clv": [
+          null,
+          null
+        ],
+        "weeks": 0
+      },
+      "metrics": {
+        "n": 1463,
+        "log_loss": 0.9723519929700272,
+        "brier": 0.5794880486511,
+        "ece": 0.012771507765885506,
+        "calibration": [
+          {
+            "bin": 0,
+            "n": 105,
+            "predicted": 0.078567827072005,
+            "observed": 0.0761904761904762
+          },
+          {
+            "bin": 1,
+            "n": 698,
+            "predicted": 0.15867083307392615,
+            "observed": 0.13753581661891118
+          },
+          {
+            "bin": 2,
+            "n": 1648,
+            "predicted": 0.2574395073266906,
+            "observed": 0.26274271844660196
+          },
+          {
+            "bin": 3,
+            "n": 722,
+            "predicted": 0.3389975807620894,
+            "observed": 0.32825484764542934
+          },
+          {
+            "bin": 4,
+            "n": 448,
+            "predicted": 0.4464095693439135,
+            "observed": 0.43973214285714285
+          },
+          {
+            "bin": 5,
+            "n": 393,
+            "predicted": 0.5485794511485285,
+            "observed": 0.5801526717557252
+          },
+          {
+            "bin": 6,
+            "n": 223,
+            "predicted": 0.6498700466727915,
+            "observed": 0.672645739910314
+          },
+          {
+            "bin": 7,
+            "n": 125,
+            "predicted": 0.7382197607021833,
+            "observed": 0.72
+          },
+          {
+            "bin": 8,
+            "n": 27,
+            "predicted": 0.8222175342212603,
+            "observed": 0.8888888888888888
+          }
+        ]
+      },
+      "eligible": false,
+      "reasons": [
+        "muestra 0 < 300",
+        "cierres insuficientes",
+        "menos de 30 semanas con apuestas",
+        "ROI no positivo",
+        "IC ROI incluye cero o negativos",
+        "CLV no positivo",
+        "IC CLV incluye cero o negativos"
+      ],
+      "own_weight": 0.0,
+      "selection_basis": "development_log_loss"
+    },
+    "D1": {
+      "market": "1X2",
+      "bets": 0,
+      "turnover_cop": 0.0,
+      "profit_cop": 0.0,
+      "roi": null,
+      "yield": null,
+      "max_drawdown": 0,
+      "clv": null,
+      "clv_n": 0,
+      "ci": {
+        "roi": [
+          null,
+          null
+        ],
+        "clv": [
+          null,
+          null
+        ],
+        "weeks": 0
+      },
+      "metrics": {
+        "n": 1186,
+        "log_loss": 0.9850732985026202,
+        "brier": 0.5866440261999952,
+        "ece": 0.010708345605040094,
+        "calibration": [
+          {
+            "bin": 0,
+            "n": 131,
+            "predicted": 0.07230445737928799,
+            "observed": 0.07633587786259542
+          },
+          {
+            "bin": 1,
+            "n": 550,
+            "predicted": 0.15770902243149149,
+            "observed": 0.15818181818181817
+          },
+          {
+            "bin": 2,
+            "n": 1340,
+            "predicted": 0.25373051555552795,
+            "observed": 0.2671641791044776
+          },
+          {
+            "bin": 3,
+            "n": 522,
+            "predicted": 0.34655340045415384,
+            "observed": 0.3371647509578544
+          },
+          {
+            "bin": 4,
+            "n": 415,
+            "predicted": 0.4437396523476276,
+            "observed": 0.4433734939759036
+          },
+          {
+            "bin": 5,
+            "n": 254,
+            "predicted": 0.5480347730439996,
+            "observed": 0.5039370078740157
+          },
+          {
+            "bin": 6,
+            "n": 179,
+            "predicted": 0.6467919007771893,
+            "observed": 0.6368715083798883
+          },
+          {
+            "bin": 7,
+            "n": 113,
+            "predicted": 0.7436693545491835,
+            "observed": 0.7433628318584071
+          },
+          {
+            "bin": 8,
+            "n": 51,
+            "predicted": 0.842864635562393,
+            "observed": 0.8235294117647058
+          },
+          {
+            "bin": 9,
+            "n": 3,
+            "predicted": 0.9130386900730465,
+            "observed": 1.0
+          }
+        ]
+      },
+      "eligible": false,
+      "reasons": [
+        "muestra 0 < 300",
+        "cierres insuficientes",
+        "menos de 30 semanas con apuestas",
+        "ROI no positivo",
+        "IC ROI incluye cero o negativos",
+        "CLV no positivo",
+        "IC CLV incluye cero o negativos"
+      ],
+      "own_weight": 0.0,
+      "selection_basis": "development_log_loss"
+    },
+    "F1": {
+      "market": "1X2",
+      "bets": 0,
+      "turnover_cop": 0.0,
+      "profit_cop": 0.0,
+      "roi": null,
+      "yield": null,
+      "max_drawdown": 0,
+      "clv": null,
+      "clv_n": 0,
+      "ci": {
+        "roi": [
+          null,
+          null
+        ],
+        "clv": [
+          null,
+          null
+        ],
+        "weeks": 0
+      },
+      "metrics": {
+        "n": 1340,
+        "log_loss": 0.9867861749376537,
+        "brier": 0.5881297819928593,
+        "ece": 0.010677962624984784,
+        "calibration": [
+          {
+            "bin": 0,
+            "n": 79,
+            "predicted": 0.07694223071271916,
+            "observed": 0.05063291139240506
+          },
+          {
+            "bin": 1,
+            "n": 581,
+            "predicted": 0.15831515766906915,
+            "observed": 0.14974182444061962
+          },
+          {
+            "bin": 2,
+            "n": 1623,
+            "predicted": 0.25648966948322693,
+            "observed": 0.26370918052988296
+          },
+          {
+            "bin": 3,
+            "n": 621,
+            "predicted": 0.3433185131909343,
+            "observed": 0.3285024154589372
+          },
+          {
+            "bin": 4,
+            "n": 450,
+            "predicted": 0.44711636745025596,
+            "observed": 0.43555555555555553
+          },
+          {
+            "bin": 5,
+            "n": 336,
+            "predicted": 0.5460621554848529,
+            "observed": 0.5595238095238095
+          },
+          {
+            "bin": 6,
+            "n": 207,
+            "predicted": 0.6500166672646377,
+            "observed": 0.6618357487922706
+          },
+          {
+            "bin": 7,
+            "n": 96,
+            "predicted": 0.7364407711583434,
+            "observed": 0.7604166666666666
+          },
+          {
+            "bin": 8,
+            "n": 27,
+            "predicted": 0.8342930798004348,
+            "observed": 0.8518518518518519
+          }
+        ]
+      },
+      "eligible": false,
+      "reasons": [
+        "muestra 0 < 300",
+        "cierres insuficientes",
+        "menos de 30 semanas con apuestas",
+        "ROI no positivo",
+        "IC ROI incluye cero o negativos",
+        "CLV no positivo",
+        "IC CLV incluye cero o negativos"
+      ],
+      "own_weight": 0.0,
+      "selection_basis": "development_log_loss"
+    }
+  },
+  "portfolio": {
+    "final_bank_cop": 38736.0,
+    "max_drawdown": 0.29761227448749245,
+    "bets": 121
+  },
+  "enabled": [],
+  "at": "2026-12-01T23:37:00.856974-05:00",
+  "run_url": "https://github.com/estebanfdogm/codex/actions/runs/46811096585",
+  "config": {
+    "mode": "real",
+    "initial_bankroll_cop": 50000,
+    "timezone": "America/Bogota",
+    "edge_min": 0.05,
+    "kelly_fraction": 0.25,
+    "max_bet_fraction": 0.02,
+    "max_daily_fraction": 0.05,
+    "max_daily_bets": 5,
+    "min_bet_cop": 500,
+    "max_bet_cop": 1000,
+    "stake_step_cop": 100,
+    "max_daily_loss_fraction": 0.05,
+    "max_weekly_loss_fraction": 0.1,
+    "odds_min": 1.5,
+    "odds_max": 3.5,
+    "min_calibration_samples": 100,
+    "require_historical_validation": true,
+    "min_disable_samples": 100,
+    "min_clv_samples": 50,
+    "closing_bookmaker": "pinnacle",
+    "closing_window_minutes": 20,
+    "max_quote_age_minutes": 15,
+    "api_daily_budget": 12,
+    "api_monthly_budget": 500,
+    "api_max_leagues_per_execution": 2,
+    "api_reserve": 30,
+    "http_attempts": 4,
+    "cache_results_seconds": 5400,
+    "cache_fixtures_seconds": 7200,
+    "cache_history_seconds": 21600,
+    "cache_odds_seconds": 300,
+    "leagues": [
+      "E0",
+      "SP1"
+    ],
+    "backtest_leagues": [
+      "E0",
+      "SP1",
+      "I1",
+      "D1",
+      "F1"
+    ],
+    "backtest_start_year": 2017,
+    "backtest_end_year": 2024,
+    "backtest_development_start": "2018-07-01",
+    "backtest_holdout_start": "2021-07-01",
+    "backtest_min_bets": 300,
+    "backtest_bootstrap_samples": 3000,
+    "backtest_confidence": 0.95,
+    "backtest_weights": [
+      0.5,
+      0.25,
+      0.1,
+      0.0
+    ],
+    "backtest_seed": 1731
+  }
+}

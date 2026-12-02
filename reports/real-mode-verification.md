@@ -34,3 +34,7 @@ Permisos: `contents: write`, `actions: read`; concurrencia compartida con `cance
 No se accedió a Betplay ni se colocaron apuestas.
 
 La actualización diaria consulta las ligas configuradas aunque no haya candidatos para hoy; los monitores mantienen la ventana previa al partido. La autenticación utiliza el encabezado x-api-key admitido por la [documentación oficial](https://the-odds-api.com/liveapi/guides/v4/#authentication), sin claves en URLs ni en el estado versionado. El reporte vacío de hoy ya tenía recibo de entrega y no se volvió a enviar.
+
+## Actualización: validación histórica ejecutada
+
+[Run final](https://github.com/estebanfdogm/codex/actions/runs/46811096585): 98 tests aprobados, 40 CSV de 2017/18 a 2024/25, 14.359 partidos y resumen enviado por Telegram (message_id 17). La rama data conserva la caché sin cambios entre runs. [Informe completo](backtest.md). Ninguna liga/mercado pasa los criterios: Premier 121 apuestas, ROI −14,78%, CLV −6,44%; las otras ligas no generan apuestas con los pesos seleccionados en desarrollo y las reglas de ejecución. Los resultados históricos ya pueden reemplazar el requisito de muestra prospectiva si una liga pasa; esta ejecución no habilitó ninguna. El bankroll real conserva un único movimiento de 50.000 COP y cero apuestas declaradas.
