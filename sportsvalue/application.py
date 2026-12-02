@@ -41,8 +41,15 @@ def cycle(state,telegram,http,at,config,action='daily',registry=None):
     state['sources']={'at':at.isoformat(),'issues':issues}
     report=None
     if action=='daily':
-        report=render_value(select_value(state,at,config,registry))
+        rows=select_value(state,at,config,registry)
+        report=render_value(rows)
         if report!='Hoy no hay apuestas con valor' and issues:
             report+='\n\nFuentes: '+'; '.join(sorted(set(issues)))
-        queue(state,f'daily:{mode}:{at.date()}',report)
+        report_key=f'daily:{mode}:{at.date()}'
+        if report_key not in state['outbox']:
+            for row in rows:
+                row['pick']['recommended_min']=row['minimum']
+                row['pick']['recommended_at']=at.isoformat()
+                row['pick']['recommended_mode']=mode
+            queue(state,report_key,report)
     return {'mode':mode,'action':action,'report':report,'predictions':len(state['predictions']),'bets':len(state['bets']),'offset':state['offset'],'source_issues':issues}

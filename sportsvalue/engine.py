@@ -206,7 +206,7 @@ def update_quotes(state,http,at,config,monitor=False):
                     for b in state['bets'].values():
                         if b['prediction_id']==p['short_id'] and b['placed_at']<latest[book] and not b.get('result'):
                             b['closing']={'odds':price,'at':latest[book],'book':book,'observed_at':at.isoformat()}
-                    if p.get('recommended_min') and price<p['recommended_min']:
+                    if p.get('recommended_min') and p.get('recommended_mode')==config['mode'] and price<p['recommended_min']:
                         queue(state,'lost-value:'+p['short_id']+':'+config['mode'],f'{p["short_id"]}: cuota {price:.2f} inferior al mínimo {p["recommended_min"]:.2f} ({book})')
     return issues
 
@@ -239,7 +239,7 @@ def select_value(state,at,config,registry=None):
     for row in sorted(picks,key=lambda r:(-r['edge'],r['id'])):
         if len(selected)>=slots or budget<100:break
         row['stake']=min(row['stake'],budget//100*100)
-        budget-=row['stake'];row['pick']['recommended_min']=row['minimum'];selected.append(row)
+        budget-=row['stake'];selected.append(row)
     return selected
 
 

@@ -11,6 +11,8 @@ from sportsvalue.transport import HTTP,Telegram,ProviderError
 
 
 def main():
+    from dotenv import load_dotenv
+    load_dotenv(override=False)
     parser=argparse.ArgumentParser()
     parser.add_argument('--action',choices=['auto','daily','commands','monitor','alert'],default='auto')
     args=parser.parse_args()

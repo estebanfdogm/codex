@@ -40,6 +40,35 @@ def test_commands_record_real_separate_from_paper_and_deduplicate():
     with pytest.raises(ValueError):command(s,'/tomada TESTID 2.1 1000','real',T)
 
 
+def test_weekly_summary_is_deduplicated_and_uses_previous_week():
+    from sportsvalue.engine import weekly
+    s=state();cfg=load_config();command(s,'/bankroll 50000','real',T)
+    command(s,'/tomada TESTID 2 1000','real',T)
+    command(s,'/resultado TESTID gano','real',T+timedelta(days=1))
+    monday=T+timedelta(days=6)
+    weekly(s,monday,cfg);weekly(s,monday+timedelta(hours=3),cfg)
+    messages=[v['text'] for k,v in s['outbox'].items() if k.startswith('weekly:')]
+    assert len(messages)==1 and 'Liquidadas: 1' in messages[0] and 'E0:' in messages[0] and '1X2:' in messages[0]
+
+
+def test_provider_quota_reserve_prevents_request(monkeypatch):
+    monkeypatch.setenv('ODDS_API_KEY','TEST_ONLY')
+    s=initial_state();s['quota']={'remaining':1}
+    def forbidden(*args,**kwargs):pytest.fail('Quota reserve should prevent network use')
+    h=HTTP(s,load_config(),opener=forbidden)
+    with pytest.raises(ProviderError,match='cuota reservada'):h.odds('soccer_epl')
+
+
+def test_repeated_daily_report_does_not_overwrite_published_minimum():
+    s=state();cfg=load_config();cfg.update(min_calibration_samples=0,require_historical_validation=False)
+    command(s,'/bankroll 50000','real',T)
+    p=s['predictions']['TESTID'];p['kickoff']=(T+timedelta(hours=7)).isoformat()
+    p.update(live_market=[.6,.2,.2],live_at=T.isoformat(),recommended_min=1.8,recommended_mode='real')
+    s['calibration']={'validated':True,'samples':100,'temperature':1.}
+    rows=select_value(s,T,cfg,{})
+    assert rows and p['recommended_min']==1.8
+
+
 def test_foreign_sender_cannot_modify_balance_and_bad_commands_are_acknowledged():
     s=state()
     process_updates(s,[update(1,'/bankroll 999999',999),update(2,'/bankroll nonsense'),update(3,'/tomada TESTID nan 1000')],123,'real',T)
