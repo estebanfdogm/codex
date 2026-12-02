@@ -2790,7 +2790,7 @@
       "text": "Backtest histórico: ninguna liga/mercado supera el filtro histórico.\n14359 partidos; 40 CSV cacheados.\nPremier League: 121 apuestas, ROI -14.78%, CLV -6.44%.\nLaLiga: 0 apuestas, ROI N/D, CLV N/D.\nSerie A: 0 apuestas, ROI N/D, CLV N/D.\nBundesliga: 0 apuestas, ROI N/D, CLV N/D.\nLigue 1: 0 apuestas, ROI N/D, CLV N/D.\nhttps://github.com/estebanfdogm/codex/actions/runs/46810861584"
     },
     "backtest:cabf0d79c00c1f12": {
-      "status": "pending",
+      "status": "sending",
       "text": "Backtest histórico: ninguna liga/mercado supera el filtro histórico.\n14359 partidos; 40 CSV cacheados.\nPremier League: 121 apuestas, ROI -14.78%, CLV -6.44%.\nLaLiga: 0 apuestas, ROI N/D, CLV N/D.\nSerie A: 0 apuestas, ROI N/D, CLV N/D.\nBundesliga: 0 apuestas, ROI N/D, CLV N/D.\nLigue 1: 0 apuestas, ROI N/D, CLV N/D.\nhttps://github.com/estebanfdogm/codex/actions/runs/46811096585"
     },
     "daily:real:2026-12-01": {
