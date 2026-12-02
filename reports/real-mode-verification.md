@@ -16,7 +16,7 @@ Este documento describe el estado actual y sustituye las conclusiones operativas
 
 [Artefacto verification](https://github.com/estebanfdogm/codex/actions/runs/46804689029/artifacts/15567914417) contiene `e2e-check.json`. El test recorre datos, modelo, valor, reporte, Telegram simulado, registro, snapshot de cierre, liquidación y exportación CSV/SQLite. Usa fuentes y transporte simulados en un estado independiente: una apuesta de 1.000 COP a cuota 2 gana, el saldo simulado pasa de 100.000 a 101.000 COP; repetir no duplica envío ni liquidación. **No creó apuestas en producción ni modificó los 50.000 COP reales.**
 
-En producción sí se verificaron el reporte vacío, su entrega, getUpdates, `/resumen`, la confirmación del bankroll y la persistencia entre runners. La cadena completa con cuotas autenticadas y una apuesta realmente tomada sigue sin evidencia operativa.
+En producción sí se verificaron el reporte vacío, su entrega, getUpdates, `/resumen`, la confirmación del bankroll y la persistencia entre runners. La consulta de cuotas autenticadas también quedó verificada en el run posterior documentado abajo. La cadena completa con una apuesta realmente tomada sigue sin evidencia operativa.
 
 ## Horarios y permisos
 
@@ -26,9 +26,11 @@ Permisos: `contents: write`, `actions: read`; concurrencia compartida con `cance
 
 ## Pendientes y pasos del usuario
 
-1. **Clave de cuotas ausente**: obtener la clave en el panel oficial de The Odds API y guardarla en [Settings → Secrets and variables → Actions](https://github.com/estebanfdogm/codex/settings/secrets/actions) con nombre `ODDS_API_KEY`. No enviarla por chat. Después ejecutar Actions → Sportsvalue bot → Run workflow → `daily`. Los secretos Telegram ya están configurados y sus entregas verificadas.
+1. **Clave de cuotas configurada y verificada**: se recuperó la clave existente de la sesión autorizada de The Odds API y se guardó directamente como `ODDS_API_KEY` en GitHub Secrets. [Run manual con cuotas autenticadas](https://github.com/estebanfdogm/codex/actions/runs/46808777967): éxito, **87 tests aprobados**, escaneo de 286 objetos Git sin coincidencias. A las 23:17 Colombia, el proveedor devolvió 19 eventos de Premier League y 22 de LaLiga; estado de ambos feeds `ok`, 4 créditos consumidos y 496 restantes. La respuesta pública queda en caché sin la credencial. El bankroll sigue en 50.000 COP con un único movimiento y cero apuestas. No se requiere intervención del usuario para este secreto.
 2. **Validación insuficiente**: la calibración tiene cero resultados resueltos y la elegibilidad histórica sigue desactivada. Se necesitan datos prospectivos liquidados suficientes (mínimo configurado: 100) y evidencia histórica elegible antes de emitir selecciones. Añadir la clave o cambiar MODE no cumple esas condiciones.
 3. **Apuestas efectivamente realizadas**: cuando exista una selección y el usuario la tome, enviar `/tomada ID cuota stake`; si el proveedor no permite verificar su resultado, responder `/resultado ID gano`, `perdio` o `nula`. Las cuotas ejecutadas y decisiones del usuario no se pueden inferir de sus recomendaciones.
 4. **Diario paper anterior**: el archivo original de Cloud `/workspace/codex/data/journal/ledger.sqlite3` no está disponible en este checkout. Se conservaron las referencias, artefactos e historial; no se reinició su saldo ni su reloj. Para unificar ese diario se necesita una copia consistente del archivo original y sus recibos. La cuenta real nueva permanece separada.
 
 No se accedió a Betplay ni se colocaron apuestas.
+
+La actualización diaria consulta las ligas configuradas aunque no haya candidatos para hoy; los monitores mantienen la ventana previa al partido. La autenticación utiliza el encabezado x-api-key admitido por la [documentación oficial](https://the-odds-api.com/liveapi/guides/v4/#authentication), sin claves en URLs ni en el estado versionado. El reporte vacío de hoy ya tenía recibo de entrega y no se volvió a enviar.

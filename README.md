@@ -117,7 +117,7 @@ python scripts/scan_secrets.py
 
 ## Accesos y evidencia pendientes
 
-El saldo real de 50.000 COP ya quedó registrado y confirmado por Telegram. ODDS_API_KEY sigue pendiente para consultar cuotas actuales. La validación histórica continúa sin elegibilidad positiva y la muestra prospectiva inicial es insuficiente para recalibrar. Estas condiciones no se marcan como completadas por cambiar MODE.
+El saldo real de 50.000 COP ya quedó registrado y confirmado por Telegram. ODDS_API_KEY ya está guardada en GitHub Secrets y verificada desde Actions: Premier League y LaLiga respondieron correctamente. La validación histórica continúa sin elegibilidad positiva y la muestra prospectiva inicial es insuficiente para recalibrar. Estas condiciones no se marcan como completadas por cambiar MODE.
 
 La comprobación en producción puede verificar datos disponibles, Telegram, persistencia y comandos de consulta. Registrar una apuesta realmente tomada y su resultado requiere la declaración del usuario; no se insertan ejemplos ficticios como apuestas reales para completar una prueba.
 
