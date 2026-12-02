@@ -71,7 +71,7 @@
   "offset": 100585967,
   "outbox": {
     "daily:real:2026-12-01": {
-      "status": "pending",
+      "status": "sending",
       "text": "Hoy no hay apuestas con valor"
     },
     "update:100585966": {
