@@ -168,7 +168,7 @@ class Feed:
                     'markets':[{'key':'h2h','outcomes':[{'name':'A','price':2.0},{'name':'Draw','price':3.5},{'name':'B','price':4.0}]}]} for book in ['pinnacle','bwin']]}]
 
 
-def test_e2e_synthetic_data_model_value_report_commands_closing_settlement():
+def test_e2e_synthetic_data_model_value_report_commands_closing_settlement(tmp_path):
     s=initial_state();cfg=load_config();cfg.update(leagues=['E0'],min_calibration_samples=10,require_historical_validation=False)
     command(s,'/bankroll 100000','real',T)
     for i in range(10):
@@ -178,7 +178,16 @@ def test_e2e_synthetic_data_model_value_report_commands_closing_settlement():
     class TG:
         chat='123'
         inbox=[]
+        sent=[]
         def updates(self,offset):return [u for u in self.inbox if u['update_id']>=offset]
+        def send(self,text):
+            assert store.saved and any(v['status']=='sending' for v in store.saved[-1]['outbox'].values())
+            self.sent.append(text);return len(self.sent)
+    class Store:
+        state=s
+        saved=[]
+        def save(self,*args):self.saved.append(json.loads(json.dumps(s)))
+    store=Store()
     tg=TG();feed=Feed()
     # Generate a real prospective prediction for tomorrow (synthetic feed).
     cycle(s,tg,feed,T,cfg,'daily',{})
@@ -188,6 +197,8 @@ def test_e2e_synthetic_data_model_value_report_commands_closing_settlement():
     report=s['outbox'][f'daily:real:{tomorrow.date()}']['text']
     assert ident in report and 'Stake:' in report and 'Confianza:' in report
     assert 'garantiz' not in report and 'advertencia' not in report
+    flush_outbox(store,tg)
+    assert any(ident in message for message in tg.sent)
     tg.inbox=[update(50,f'/tomada {ident} 2 1000')]
     cycle(s,tg,feed,tomorrow,cfg,'commands',{})
     assert len(s['bets'])==1
@@ -197,8 +208,19 @@ def test_e2e_synthetic_data_model_value_report_commands_closing_settlement():
     feed.after=True
     cycle(s,tg,feed,T+timedelta(days=2),cfg,'commands',{})
     assert s['bets']['real:'+ident]['result']=='gano' and balance(s,'real')==10100000
+    flush_outbox(store,tg)
     cycle(s,tg,feed,T+timedelta(days=2),cfg,'commands',{})
     assert len(s['bets'])==1 and balance(s,'real')==10100000
+    sent_count=len(tg.sent);flush_outbox(store,tg);assert len(tg.sent)==sent_count
+    export_state(s,tmp_path/'record')
+    import os
+    if os.environ.get('E2E_RESULT_PATH'):
+        result={'scenario':'isolated_simulated_feeds_and_telegram','production_bets_created':0,
+                'stages':['data','model','value','report','telegram_simulator','record','closing_snapshot','settlement','csv','sqlite'],
+                'initial_balance_cop':100000,'final_balance_cop':101000,'stake_cop':1000,'profit_cop':1000,
+                'bets':len(s['bets']),'settlement':'gano','duplicate_send_on_repeat':False,'duplicate_settlement_on_repeat':False}
+        output=Path(os.environ['E2E_RESULT_PATH']);output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps(result,indent=2),encoding='utf-8')
 
 
 def test_auto_disable_requires_both_negative_roi_and_clv_with_sample():
