@@ -177,7 +177,7 @@ def run(rows,manifest,config):
     prepared=predictions(rows)
     start=date.fromisoformat(config['backtest_development_start']);cut=date.fromisoformat(config['backtest_holdout_start'])
     dev=[r for r in prepared if start<=r['day']<cut];hold=[r for r in prepared if r['day']>=cut]
-    confidence=1-(1-config['backtest_confidence'])/len(config['backtest_leagues'])
+    confidence=1-(1-config['backtest_confidence'])/(2*len(config['backtest_leagues']))
     trials=[]
     for weight in config['backtest_weights']:
         sim=simulate(dev,{k:weight for k in config['backtest_leagues']},config)
@@ -209,7 +209,7 @@ def render(result,config):
            f"Desarrollo: {result['development'][0]} a {result['development'][1]} (exclusivo). Prueba final: {result['holdout'][0]} a {result['holdout'][1]}.",
            'Modelo Poisson-Elo con actualización diaria: todas las predicciones del día se calculan antes de incorporar sus resultados. Cuotas PS previas al cierre para probabilidades no-vig, B365 previas al cierre para el precio simulado; PSC solo para medir CLV.',
            'Las cuotas previas al cierre del archivo no son necesariamente la primera cuota de apertura y no tienen hora de observación. No son precios ejecutados en Betplay. Se excluyen datos desde el 23/07/2025 por la incidencia de Pinnacle documentada por la fuente.',
-           f"Bootstrap por bloques de semana: {config['backtest_bootstrap_samples']} réplicas; IC por liga {result['confidence_per_league']:.1%}, Bonferroni para cobertura familiar {result['confidence_family']:.0%} en las cinco ligas.",'',
+           f"Bootstrap por bloques de semana: {config['backtest_bootstrap_samples']} réplicas; cada IC {result['confidence_per_league']:.1%}, Bonferroni para cobertura familiar {result['confidence_family']:.0%} en ROI y CLV de las cinco ligas. Intervalos condicionales a las apuestas simuladas; no se reentrena el modelo en cada réplica.",'',
            '| Liga | Mercado | Apuestas | ROI / yield | IC ROI | DD máx. atribuido | CLV justo | IC CLV | Log-loss | Brier | ECE | Habilitada |',
            '|---|---|---:|---:|---|---:|---:|---|---:|---:|---:|---|']
     for code,r in result['leagues'].items():

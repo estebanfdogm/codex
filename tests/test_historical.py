@@ -70,6 +70,22 @@ def test_eligibility_is_invalidated_by_strategy_changes():
     assert not qualified(s,'E0',c)
 
 
+def test_qualified_history_can_replace_prospective_wait_but_only_for_matching_policy():
+    c=load_config();s=initial_state();at=datetime(2026,12,1,8,tzinfo=BOGOTA)
+    s['accounts']['real']=[{'at':at.isoformat(),'delta':5_000_000}]
+    p={'id':'p','short_id':'P','league':'E0','home':'A','away':'B','outcome':0,'probability':.75,
+       'kickoff':(at+timedelta(hours=6)).isoformat(),'history_start_year':2017,
+       'live_market':[.6,.2,.2],'live_at':at.isoformat(),
+       'reference_live':{'probabilities':[.6,.2,.2],'at':at.isoformat(),'odds':2}}
+    s['predictions']['P']=p
+    s['historical_validation']={'model_version':MODEL,'strategy_fingerprint':fingerprint(c),'leagues':{'E0':{'eligible':True,'own_weight':.5}}}
+    assert not s['calibration'] and select_value(s,at,c)
+    p['league']='SP1'
+    assert select_value(s,at,c)==[]
+    p['league']='E0';p['history_start_year']=2022
+    assert select_value(s,at,c)==[]
+
+
 def test_archive_cache_keeps_raw_csv_and_hash_without_redownload(tmp_path):
     c=load_config();c.update(backtest_leagues=['E0'],backtest_start_year=2019,backtest_end_year=2019)
     header='Date,HomeTeam,AwayTeam,FTHG,FTAG,B365H,B365D,B365A,PSH,PSD,PSA,PSCH,PSCD,PSCA\n'

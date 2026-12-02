@@ -12,11 +12,27 @@ Editar `config.yaml` en la rama por defecto `Proyectos-de-estudios`:
 - `kelly_fraction`: 0.25; `max_bet_fraction`: 0.02; `max_daily_fraction`: 0.05.
 - `max_daily_bets`: 5; rango de cuotas `odds_min` 1.50 a `odds_max` 3.50.
 - `min_calibration_samples`: 100 resultados prospectivos anteriores al día de decisión.
-- `require_historical_validation`: true; se exige elegibilidad documentada en `reports/results.json`.
+- `require_historical_validation`: true; una liga puede cumplir la validación histórica versionada en la rama `data` sin esperar 100 resultados prospectivos. Deben coincidir modelo, reglas y período inicial de entrenamiento. El registro anterior `reports/results.json` se conserva para el flujo previo.
 - `min_disable_samples`: 100 apuestas liquidadas; `min_clv_samples`: 50 cierres observados. Un deporte, liga o mercado queda desactivado si ROI y CLV son negativos con ambas muestras suficientes.
 - `closing_bookmaker`: pinnacle; `closing_window_minutes`: 20; `max_quote_age_minutes`: 15.
 - `api_daily_budget`: 12 unidades indicadas por el proveedor; `api_reserve`: 30 créditos.
 - TTL de cachés y máximo de intentos HTTP también son configurables.
+
+Con 50.000 COP, `min_bet_cop: 500`, `max_bet_cop: 1000` y `stake_step_cop: 100` controlan el stake. Los 500 COP son un parámetro editable, no un mínimo de Betplay verificado. Si Kelly es menor que el mínimo, se eleva solo si caben el tope de 2%, el máximo absoluto y los presupuestos restantes; si no cabe, se descarta. `max_daily_loss_fraction: 0.05` y `max_weekly_loss_fraction: 0.10` equivalen inicialmente a 2.500 y 5.000 COP. Se descuentan pérdidas realizadas y exposición pendiente; los ajustes de saldo y las apuestas declaradas se conservan.
+
+## Backtest histórico
+
+Actions → **Historical validation** → Run workflow. Se descarga una vez y se conserva en `data:research/football-data/` cada CSV de las cinco ligas, temporadas 2017/18–2024/25, con manifiesto SHA-256. El bot reutiliza esas temporadas completas para entrenar. Los ensayos simulados se guardan en `research/simulated-bets.csv`, separados de `tracking/bets.csv`.
+
+Se entrena con resultados anteriores al día, predice todos los partidos y después incorpora los resultados. Desarrollo: 2018/19–2020/21; holdout final: 2021/22–2024/25. Los pesos propios `[0.5, 0.25, 0.1, 0.0]` se comparan solo en desarrollo. Si ninguno pasa el filtro, se usa el de menor log-loss de desarrollo, se congela y se evalúa una sola vez en el holdout. No se optimiza contra ese resultado final.
+
+`backtest_min_bets: 300`, mínimo 30 semanas, ROI y CLV positivos con ambos límites inferiores positivos. Bootstrap semanal de 3.000 réplicas, corrección Bonferroni para ROI y CLV en las cinco ligas. Solo se habilita 1X2 en ligas que pasan; no se habilitan combinadas. El CLV histórico usa probabilidad no-vig del cierre Pinnacle. Se publican calibración, Brier y log-loss para todos los partidos predecibles. [Reporte completo](reports/backtest.md).
+
+Las cuotas PS/B365 son previas al cierre según el archivo, sin timestamp individual: no se identifican como primera apertura exacta ni como ejecuciones de Betplay. PSC se usa exclusivamente para evaluar después. El período termina antes de la incidencia de Pinnacle desde julio de 2025 documentada por Football Data.
+
+El workflow guarda la validación y el resumen Markdown en `data:research/`, publica el artefacto `historical-backtest`, muestra el informe en su resumen y envía un resumen corto por Telegram. El archivo `reports/backtest.md` del código es la copia publicada de la última verificación revisada; cada nueva ejecución conserva su informe vigente en la rama data y el artefacto.
+
+`api_monthly_budget: 500`, `api_daily_budget: 12`, `api_reserve: 30` y `api_max_leagues_per_execution: 2` limitan las cuotas en vivo. Solo mercado `h2h`, dos regiones, respuestas cacheadas y presupuesto repartido entre los días restantes del mes; la consulta diaria rota ligas si hay más de dos habilitadas. Los monitores consultan solo la ventana previa al inicio. El reporte incluye los requests restantes informados por el proveedor. Descargar CSV históricos no consume créditos de The Odds API.
 
 Los límites se aplican a las recomendaciones. `/tomada` registra lo que el usuario declara haber hecho, sin modificarlo para que coincida con los topes del modelo. No se reinicia el historial al ajustar el saldo.
 
@@ -24,13 +40,13 @@ Los límites se aplican a las recomendaciones. `/tomada` registra lo que el usua
 
 Cuando hay selecciones que cumplen los controles: ID, partido, fecha/hora Colombia, mercado, selección, cuota mínima aceptable en Betplay, stake en COP, probabilidad, edge al mínimo y confianza. Si una fuente secundaria falta, se añade una línea de fuentes al reporte con selecciones.
 
-Si no hay selecciones, el mensaje completo es exactamente:
+Si no hay selecciones, el mensaje empieza con:
 
 ```
 Hoy no hay apuestas con valor
 ```
 
-No se envían avisos ni textos de advertencia en el reporte. Las probabilidades insuficientemente calibradas, la ausencia de cuotas recientes y la falta de validación se reflejan en la selección vacía, no en textos añadidos al mensaje. No se inventan cuotas de Betplay: el precio mínimo es condicional y el usuario registra su cuota real con `/tomada`.
+Se añade una línea si ninguna liga supera el filtro histórico y otra con los requests restantes cuando están disponibles. No se envían avisos ni textos de advertencia en el reporte. No se inventan cuotas de Betplay: el precio mínimo es condicional y el usuario registra su cuota real con `/tomada`.
 
 ## Secretos y variables
 
