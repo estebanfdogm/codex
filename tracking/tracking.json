@@ -2810,7 +2810,7 @@
       "text": "Hoy no hay apuestas con valor\nNinguna liga/mercado supera el filtro histórico.\nCuotas: 484 requests restantes."
     },
     "daily:real:2026-12-04": {
-      "status": "pending",
+      "status": "sending",
       "text": "Hoy no hay apuestas con valor\nNinguna liga/mercado supera el filtro histórico.\nCuotas: 480 requests restantes."
     },
     "initial-bankroll:real": {
