@@ -2844,7 +2844,8 @@
       "text": "Modo: real\nSaldo: 50,000 COP\nLiquidadas: 0 · P/L: 0 COP\nROI: N/D · Yield: N/D\nDrawdown máximo: 0.0% · Racha: +0\nCLV: N/D (0)"
     },
     "weekly:real:2026-50": {
-      "status": "sending",
+      "message_id": 24,
+      "status": "sent",
       "text": "Resumen semanal\nSaldo: 50,000 COP\nLiquidadas: 0 · P/L: 0 COP\nROI: N/D · Yield: N/D\nDrawdown máximo: 0.0% · Racha: +0\nCLV: N/D (0)"
     }
   },
